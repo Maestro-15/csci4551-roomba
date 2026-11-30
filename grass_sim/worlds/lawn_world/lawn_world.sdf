@@ -1,5 +1,5 @@
 <sdf version='1.10'>
-  <world name='empty'>
+  <world name='lawn_world'>
 
     <!-- Gazebo Simulation Configs -->
     <physics name='1ms' type='ignored'>
