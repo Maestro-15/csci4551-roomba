@@ -1,0 +1,5209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="grass_chunk_0_0">
+    <static>true</static>
+    <link name="body">
+      <pose>0 0 0 0 0 0</pose>
+      <visual name="cell_0_0">
+        <pose>-9.95 9.95 1.057233502538071 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_1">
+        <pose>-9.85 9.95 1.07246192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_2">
+        <pose>-9.75 9.95 1.0800761421319798 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_3">
+        <pose>-9.65 9.95 1.0953045685279188 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_4">
+        <pose>-9.55 9.95 1.1257614213197968 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_5">
+        <pose>-9.45 9.95 1.140989847715736 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_6">
+        <pose>-9.35 9.95 1.156218274111675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_7">
+        <pose>-9.25 9.95 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_8">
+        <pose>-9.15 9.95 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_9">
+        <pose>-9.05 9.95 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_10">
+        <pose>-8.95 9.95 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_11">
+        <pose>-8.85 9.95 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_12">
+        <pose>-8.75 9.95 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_13">
+        <pose>-8.65 9.95 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_14">
+        <pose>-8.55 9.95 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_15">
+        <pose>-8.45 9.95 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_16">
+        <pose>-8.35 9.95 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_17">
+        <pose>-8.25 9.95 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_18">
+        <pose>-8.15 9.95 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_0_19">
+        <pose>-8.05 9.95 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_0">
+        <pose>-9.95 9.85 1.0648477157360405 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_1">
+        <pose>-9.85 9.85 1.0800761421319798 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_2">
+        <pose>-9.75 9.85 1.0953045685279188 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_3">
+        <pose>-9.65 9.85 1.102918781725888 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_4">
+        <pose>-9.55 9.85 1.1333756345177666 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_5">
+        <pose>-9.45 9.85 1.1486040609137056 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_6">
+        <pose>-9.35 9.85 1.1638324873096446 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_7">
+        <pose>-9.25 9.85 1.1942893401015229 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_8">
+        <pose>-9.15 9.85 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_9">
+        <pose>-9.05 9.85 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_10">
+        <pose>-8.95 9.85 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_11">
+        <pose>-8.85 9.85 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_12">
+        <pose>-8.75 9.85 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_13">
+        <pose>-8.65 9.85 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_14">
+        <pose>-8.55 9.85 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_15">
+        <pose>-8.45 9.85 1.3770304568527918 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_16">
+        <pose>-8.35 9.85 1.3922588832487308 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_17">
+        <pose>-8.25 9.85 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_18">
+        <pose>-8.15 9.85 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_1_19">
+        <pose>-8.05 9.85 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_0">
+        <pose>-9.95 9.75 1.0800761421319798 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_1">
+        <pose>-9.85 9.75 1.0876903553299493 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_2">
+        <pose>-9.75 9.75 1.102918781725888 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_3">
+        <pose>-9.65 9.75 1.1181472081218273 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_4">
+        <pose>-9.55 9.75 1.140989847715736 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_5">
+        <pose>-9.45 9.75 1.156218274111675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_6">
+        <pose>-9.35 9.75 1.1714467005076141 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_7">
+        <pose>-9.25 9.75 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_8">
+        <pose>-9.15 9.75 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_9">
+        <pose>-9.05 9.75 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_10">
+        <pose>-8.95 9.75 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_11">
+        <pose>-8.85 9.75 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_12">
+        <pose>-8.75 9.75 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_13">
+        <pose>-8.65 9.75 1.3313451776649745 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_14">
+        <pose>-8.55 9.75 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_15">
+        <pose>-8.45 9.75 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_16">
+        <pose>-8.35 9.75 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_17">
+        <pose>-8.25 9.75 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_18">
+        <pose>-8.15 9.75 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_2_19">
+        <pose>-8.05 9.75 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_0">
+        <pose>-9.95 9.65 1.0876903553299493 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_1">
+        <pose>-9.85 9.65 1.102918781725888 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_2">
+        <pose>-9.75 9.65 1.1105329949238578 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_3">
+        <pose>-9.65 9.65 1.1257614213197968 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_4">
+        <pose>-9.55 9.65 1.156218274111675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_5">
+        <pose>-9.45 9.65 1.1714467005076141 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_6">
+        <pose>-9.35 9.65 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_7">
+        <pose>-9.25 9.65 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_8">
+        <pose>-9.15 9.65 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_9">
+        <pose>-9.05 9.65 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_10">
+        <pose>-8.95 9.65 1.2704314720812182 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_11">
+        <pose>-8.85 9.65 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_12">
+        <pose>-8.75 9.65 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_13">
+        <pose>-8.65 9.65 1.338959390862944 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_14">
+        <pose>-8.55 9.65 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_15">
+        <pose>-8.45 9.65 1.3922588832487308 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_16">
+        <pose>-8.35 9.65 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_17">
+        <pose>-8.25 9.65 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_18">
+        <pose>-8.15 9.65 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_3_19">
+        <pose>-8.05 9.65 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_0">
+        <pose>-9.95 9.55 1.1105329949238578 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_1">
+        <pose>-9.85 9.55 1.1181472081218273 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_2">
+        <pose>-9.75 9.55 1.1333756345177666 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_3">
+        <pose>-9.65 9.55 1.1486040609137056 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_4">
+        <pose>-9.55 9.55 1.1714467005076141 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_5">
+        <pose>-9.45 9.55 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_6">
+        <pose>-9.35 9.55 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_7">
+        <pose>-9.25 9.55 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_8">
+        <pose>-9.15 9.55 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_9">
+        <pose>-9.05 9.55 1.2704314720812182 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_10">
+        <pose>-8.95 9.55 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_11">
+        <pose>-8.85 9.55 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_12">
+        <pose>-8.75 9.55 1.338959390862944 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_13">
+        <pose>-8.65 9.55 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_14">
+        <pose>-8.55 9.55 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_15">
+        <pose>-8.45 9.55 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_16">
+        <pose>-8.35 9.55 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_17">
+        <pose>-8.25 9.55 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_18">
+        <pose>-8.15 9.55 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_4_19">
+        <pose>-8.05 9.55 1.4684010152284264 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_0">
+        <pose>-9.95 9.45 1.1181472081218273 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_1">
+        <pose>-9.85 9.45 1.1257614213197968 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_2">
+        <pose>-9.75 9.45 1.140989847715736 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_3">
+        <pose>-9.65 9.45 1.156218274111675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_4">
+        <pose>-9.55 9.45 1.1790609137055836 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_5">
+        <pose>-9.45 9.45 1.1942893401015229 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_6">
+        <pose>-9.35 9.45 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_7">
+        <pose>-9.25 9.45 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_8">
+        <pose>-9.15 9.45 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_9">
+        <pose>-9.05 9.45 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_10">
+        <pose>-8.95 9.45 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_11">
+        <pose>-8.85 9.45 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_12">
+        <pose>-8.75 9.45 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_13">
+        <pose>-8.65 9.45 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_14">
+        <pose>-8.55 9.45 1.3922588832487308 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_15">
+        <pose>-8.45 9.45 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_16">
+        <pose>-8.35 9.45 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_17">
+        <pose>-8.25 9.45 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_18">
+        <pose>-8.15 9.45 1.4607868020304569 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_5_19">
+        <pose>-8.05 9.45 1.4684010152284264 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_0">
+        <pose>-9.95 9.35 1.1257614213197968 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_1">
+        <pose>-9.85 9.35 1.140989847715736 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_2">
+        <pose>-9.75 9.35 1.1486040609137056 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_3">
+        <pose>-9.65 9.35 1.1638324873096446 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_4">
+        <pose>-9.55 9.35 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_5">
+        <pose>-9.45 9.35 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_6">
+        <pose>-9.35 9.35 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_7">
+        <pose>-9.25 9.35 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_8">
+        <pose>-9.15 9.35 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_9">
+        <pose>-9.05 9.35 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_10">
+        <pose>-8.95 9.35 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_11">
+        <pose>-8.85 9.35 1.3313451776649745 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_12">
+        <pose>-8.75 9.35 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_13">
+        <pose>-8.65 9.35 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_14">
+        <pose>-8.55 9.35 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_15">
+        <pose>-8.45 9.35 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_16">
+        <pose>-8.35 9.35 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_17">
+        <pose>-8.25 9.35 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_18">
+        <pose>-8.15 9.35 1.4607868020304569 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_6_19">
+        <pose>-8.05 9.35 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_0">
+        <pose>-9.95 9.25 1.140989847715736 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_1">
+        <pose>-9.85 9.25 1.156218274111675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_2">
+        <pose>-9.75 9.25 1.1638324873096446 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_3">
+        <pose>-9.65 9.25 1.1790609137055836 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_4">
+        <pose>-9.55 9.25 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_5">
+        <pose>-9.45 9.25 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_6">
+        <pose>-9.35 9.25 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_7">
+        <pose>-9.25 9.25 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_8">
+        <pose>-9.15 9.25 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_9">
+        <pose>-9.05 9.25 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_10">
+        <pose>-8.95 9.25 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_11">
+        <pose>-8.85 9.25 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_12">
+        <pose>-8.75 9.25 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_13">
+        <pose>-8.65 9.25 1.3770304568527918 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_14">
+        <pose>-8.55 9.25 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_15">
+        <pose>-8.45 9.25 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_16">
+        <pose>-8.35 9.25 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_17">
+        <pose>-8.25 9.25 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_18">
+        <pose>-8.15 9.25 1.4684010152284264 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_7_19">
+        <pose>-8.05 9.25 1.4836294416243654 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_0">
+        <pose>-9.95 9.15 1.1486040609137056 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_1">
+        <pose>-9.85 9.15 1.1638324873096446 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_2">
+        <pose>-9.75 9.15 1.1714467005076141 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_3">
+        <pose>-9.65 9.15 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_4">
+        <pose>-9.55 9.15 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_5">
+        <pose>-9.45 9.15 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_6">
+        <pose>-9.35 9.15 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_7">
+        <pose>-9.25 9.15 1.2704314720812182 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_8">
+        <pose>-9.15 9.15 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_9">
+        <pose>-9.05 9.15 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_10">
+        <pose>-8.95 9.15 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_11">
+        <pose>-8.85 9.15 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_12">
+        <pose>-8.75 9.15 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_13">
+        <pose>-8.65 9.15 1.3770304568527918 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_14">
+        <pose>-8.55 9.15 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_15">
+        <pose>-8.45 9.15 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_16">
+        <pose>-8.35 9.15 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_17">
+        <pose>-8.25 9.15 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_18">
+        <pose>-8.15 9.15 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_8_19">
+        <pose>-8.05 9.15 1.4836294416243654 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_0">
+        <pose>-9.95 9.05 1.156218274111675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_1">
+        <pose>-9.85 9.05 1.1714467005076141 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_2">
+        <pose>-9.75 9.05 1.1790609137055836 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_3">
+        <pose>-9.65 9.05 1.1942893401015229 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_4">
+        <pose>-9.55 9.05 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_5">
+        <pose>-9.45 9.05 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_6">
+        <pose>-9.35 9.05 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_7">
+        <pose>-9.25 9.05 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_8">
+        <pose>-9.15 9.05 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_9">
+        <pose>-9.05 9.05 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_10">
+        <pose>-8.95 9.05 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_11">
+        <pose>-8.85 9.05 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_12">
+        <pose>-8.75 9.05 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_13">
+        <pose>-8.65 9.05 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_14">
+        <pose>-8.55 9.05 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_15">
+        <pose>-8.45 9.05 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_16">
+        <pose>-8.35 9.05 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_17">
+        <pose>-8.25 9.05 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_18">
+        <pose>-8.15 9.05 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_9_19">
+        <pose>-8.05 9.05 1.4836294416243654 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_0">
+        <pose>-9.95 8.95 1.1638324873096446 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_1">
+        <pose>-9.85 8.95 1.1790609137055836 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_2">
+        <pose>-9.75 8.95 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_3">
+        <pose>-9.65 8.95 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_4">
+        <pose>-9.55 8.95 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_5">
+        <pose>-9.45 8.95 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_6">
+        <pose>-9.35 8.95 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_7">
+        <pose>-9.25 8.95 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_8">
+        <pose>-9.15 8.95 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_9">
+        <pose>-9.05 8.95 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_10">
+        <pose>-8.95 8.95 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_11">
+        <pose>-8.85 8.95 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_12">
+        <pose>-8.75 8.95 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_13">
+        <pose>-8.65 8.95 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_14">
+        <pose>-8.55 8.95 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_15">
+        <pose>-8.45 8.95 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_16">
+        <pose>-8.35 8.95 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_17">
+        <pose>-8.25 8.95 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_18">
+        <pose>-8.15 8.95 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_10_19">
+        <pose>-8.05 8.95 1.4836294416243654 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_0">
+        <pose>-9.95 8.85 1.1790609137055836 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_1">
+        <pose>-9.85 8.85 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_2">
+        <pose>-9.75 8.85 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_3">
+        <pose>-9.65 8.85 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_4">
+        <pose>-9.55 8.85 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_5">
+        <pose>-9.45 8.85 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_6">
+        <pose>-9.35 8.85 1.2552030456852792 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_7">
+        <pose>-9.25 8.85 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_8">
+        <pose>-9.15 8.85 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_9">
+        <pose>-9.05 8.85 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_10">
+        <pose>-8.95 8.85 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_11">
+        <pose>-8.85 8.85 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_12">
+        <pose>-8.75 8.85 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_13">
+        <pose>-8.65 8.85 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_14">
+        <pose>-8.55 8.85 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_15">
+        <pose>-8.45 8.85 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_16">
+        <pose>-8.35 8.85 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_17">
+        <pose>-8.25 8.85 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_18">
+        <pose>-8.15 8.85 1.4684010152284264 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_11_19">
+        <pose>-8.05 8.85 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_0">
+        <pose>-9.95 8.75 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_1">
+        <pose>-9.85 8.75 1.1942893401015229 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_2">
+        <pose>-9.75 8.75 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_3">
+        <pose>-9.65 8.75 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_4">
+        <pose>-9.55 8.75 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_5">
+        <pose>-9.45 8.75 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_6">
+        <pose>-9.35 8.75 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_7">
+        <pose>-9.25 8.75 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_8">
+        <pose>-9.15 8.75 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_9">
+        <pose>-9.05 8.75 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_10">
+        <pose>-8.95 8.75 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_11">
+        <pose>-8.85 8.75 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_12">
+        <pose>-8.75 8.75 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_13">
+        <pose>-8.65 8.75 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_14">
+        <pose>-8.55 8.75 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_15">
+        <pose>-8.45 8.75 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_16">
+        <pose>-8.35 8.75 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_17">
+        <pose>-8.25 8.75 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_18">
+        <pose>-8.15 8.75 1.4684010152284264 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_12_19">
+        <pose>-8.05 8.75 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_0">
+        <pose>-9.95 8.65 1.1866751269035534 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_1">
+        <pose>-9.85 8.65 1.1942893401015229 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_2">
+        <pose>-9.75 8.65 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_3">
+        <pose>-9.65 8.65 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_4">
+        <pose>-9.55 8.65 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_5">
+        <pose>-9.45 8.65 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_6">
+        <pose>-9.35 8.65 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_7">
+        <pose>-9.25 8.65 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_8">
+        <pose>-9.15 8.65 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_9">
+        <pose>-9.05 8.65 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_10">
+        <pose>-8.95 8.65 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_11">
+        <pose>-8.85 8.65 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_12">
+        <pose>-8.75 8.65 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_13">
+        <pose>-8.65 8.65 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_14">
+        <pose>-8.55 8.65 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_15">
+        <pose>-8.45 8.65 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_16">
+        <pose>-8.35 8.65 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_17">
+        <pose>-8.25 8.65 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_18">
+        <pose>-8.15 8.65 1.4607868020304569 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_13_19">
+        <pose>-8.05 8.65 1.4760152284263959 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_0">
+        <pose>-9.95 8.55 1.1942893401015229 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_1">
+        <pose>-9.85 8.55 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_2">
+        <pose>-9.75 8.55 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_3">
+        <pose>-9.65 8.55 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_4">
+        <pose>-9.55 8.55 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_5">
+        <pose>-9.45 8.55 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_6">
+        <pose>-9.35 8.55 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_7">
+        <pose>-9.25 8.55 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_8">
+        <pose>-9.15 8.55 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_9">
+        <pose>-9.05 8.55 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_10">
+        <pose>-8.95 8.55 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_11">
+        <pose>-8.85 8.55 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_12">
+        <pose>-8.75 8.55 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_13">
+        <pose>-8.65 8.55 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_14">
+        <pose>-8.55 8.55 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_15">
+        <pose>-8.45 8.55 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_16">
+        <pose>-8.35 8.55 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_17">
+        <pose>-8.25 8.55 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_18">
+        <pose>-8.15 8.55 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_14_19">
+        <pose>-8.05 8.55 1.4607868020304569 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_0">
+        <pose>-9.95 8.45 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_1">
+        <pose>-9.85 8.45 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_2">
+        <pose>-9.75 8.45 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_3">
+        <pose>-9.65 8.45 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_4">
+        <pose>-9.55 8.45 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_5">
+        <pose>-9.45 8.45 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_6">
+        <pose>-9.35 8.45 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_7">
+        <pose>-9.25 8.45 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_8">
+        <pose>-9.15 8.45 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_9">
+        <pose>-9.05 8.45 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_10">
+        <pose>-8.95 8.45 1.3161167512690355 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_11">
+        <pose>-8.85 8.45 1.338959390862944 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_12">
+        <pose>-8.75 8.45 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_13">
+        <pose>-8.65 8.45 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_14">
+        <pose>-8.55 8.45 1.3922588832487308 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_15">
+        <pose>-8.45 8.45 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_16">
+        <pose>-8.35 8.45 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_17">
+        <pose>-8.25 8.45 1.422715736040609 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_18">
+        <pose>-8.15 8.45 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_15_19">
+        <pose>-8.05 8.45 1.4531725888324873 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_0">
+        <pose>-9.95 8.35 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_1">
+        <pose>-9.85 8.35 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_2">
+        <pose>-9.75 8.35 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_3">
+        <pose>-9.65 8.35 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_4">
+        <pose>-9.55 8.35 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_5">
+        <pose>-9.45 8.35 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_6">
+        <pose>-9.35 8.35 1.2552030456852792 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_7">
+        <pose>-9.25 8.35 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_8">
+        <pose>-9.15 8.35 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_9">
+        <pose>-9.05 8.35 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_10">
+        <pose>-8.95 8.35 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_11">
+        <pose>-8.85 8.35 1.338959390862944 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_12">
+        <pose>-8.75 8.35 1.3465736040609138 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_13">
+        <pose>-8.65 8.35 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_14">
+        <pose>-8.55 8.35 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_15">
+        <pose>-8.45 8.35 1.3922588832487308 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_16">
+        <pose>-8.35 8.35 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_17">
+        <pose>-8.25 8.35 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_18">
+        <pose>-8.15 8.35 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_16_19">
+        <pose>-8.05 8.35 1.4455583756345176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_0">
+        <pose>-9.95 8.25 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_1">
+        <pose>-9.85 8.25 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_2">
+        <pose>-9.75 8.25 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_3">
+        <pose>-9.65 8.25 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_4">
+        <pose>-9.55 8.25 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_5">
+        <pose>-9.45 8.25 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_6">
+        <pose>-9.35 8.25 1.2552030456852792 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_7">
+        <pose>-9.25 8.25 1.2704314720812182 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_8">
+        <pose>-9.15 8.25 1.2856598984771572 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_9">
+        <pose>-9.05 8.25 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_10">
+        <pose>-8.95 8.25 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_11">
+        <pose>-8.85 8.25 1.3313451776649745 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_12">
+        <pose>-8.75 8.25 1.338959390862944 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_13">
+        <pose>-8.65 8.25 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_14">
+        <pose>-8.55 8.25 1.3770304568527918 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_15">
+        <pose>-8.45 8.25 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_16">
+        <pose>-8.35 8.25 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_17">
+        <pose>-8.25 8.25 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_18">
+        <pose>-8.15 8.25 1.4303299492385786 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_17_19">
+        <pose>-8.05 8.25 1.437944162436548 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_0">
+        <pose>-9.95 8.15 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_1">
+        <pose>-9.85 8.15 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_2">
+        <pose>-9.75 8.15 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_3">
+        <pose>-9.65 8.15 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_4">
+        <pose>-9.55 8.15 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_5">
+        <pose>-9.45 8.15 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_6">
+        <pose>-9.35 8.15 1.2475888324873097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_7">
+        <pose>-9.25 8.15 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_8">
+        <pose>-9.15 8.15 1.2704314720812182 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_9">
+        <pose>-9.05 8.15 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_10">
+        <pose>-8.95 8.15 1.293274111675127 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_11">
+        <pose>-8.85 8.15 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_12">
+        <pose>-8.75 8.15 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_13">
+        <pose>-8.65 8.15 1.3313451776649745 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_14">
+        <pose>-8.55 8.15 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_15">
+        <pose>-8.45 8.15 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_16">
+        <pose>-8.35 8.15 1.3770304568527918 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_17">
+        <pose>-8.25 8.15 1.3846446700507613 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_18">
+        <pose>-8.15 8.15 1.40748730964467 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_18_19">
+        <pose>-8.05 8.15 1.4151015228426396 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_0">
+        <pose>-9.95 8.05 1.2019035532994924 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_1">
+        <pose>-9.85 8.05 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_2">
+        <pose>-9.75 8.05 1.209517766497462 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_3">
+        <pose>-9.65 8.05 1.2171319796954314 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_4">
+        <pose>-9.55 8.05 1.224746192893401 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_5">
+        <pose>-9.45 8.05 1.2323604060913704 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_6">
+        <pose>-9.35 8.05 1.2399746192893402 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_7">
+        <pose>-9.25 8.05 1.2552030456852792 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_8">
+        <pose>-9.15 8.05 1.2628172588832487 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_9">
+        <pose>-9.05 8.05 1.2704314720812182 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_10">
+        <pose>-8.95 8.05 1.2780456852791877 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_11">
+        <pose>-8.85 8.05 1.3008883248730965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_12">
+        <pose>-8.75 8.05 1.308502538071066 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_13">
+        <pose>-8.65 8.05 1.323730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_14">
+        <pose>-8.55 8.05 1.338959390862944 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_15">
+        <pose>-8.45 8.05 1.3541878172588833 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_16">
+        <pose>-8.35 8.05 1.3618020304568528 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_17">
+        <pose>-8.25 8.05 1.3694162436548223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_18">
+        <pose>-8.15 8.05 1.3922588832487308 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="cell_19_19">
+        <pose>-8.05 8.05 1.3998730964467005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.25 0.06 1</ambient>
+          <diffuse>0.08 0.25 0.06 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

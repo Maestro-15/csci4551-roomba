@@ -5,7 +5,7 @@ package_name = 'grass_sim'
 # List of package directories
 directories = [
         'config',
-        'grass',
+        'generated_sdf',
         'launch',
         'simulation',
         'worlds',
