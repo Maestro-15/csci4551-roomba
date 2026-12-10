@@ -1,0 +1,19 @@
+terrain:
+  heightmap: "worlds/lawn_world/media/heightmaps/Heightmap3.png"
+  size:
+    # Heightmap must be square with sides 2^n+2 long
+    x: 20.0 #meters
+    y: 20.0 #meters
+    z: 1.5 # Max height of heightmap in meters
+
+grass:
+  cell_size: 0.1 # Length of one side of square cell in meters
+  # The number of chunk cells should be divisible by the cell_size
+  chunk_cells:
+    x: 20 # Cells
+    y: 20 # Cells
+  states:
+    uncut: 0.15 # meters
+    high_cut: 0.03 # meters
+    medium_cut: 0.02 # meters
+    low_cut: 0.01 # meters
