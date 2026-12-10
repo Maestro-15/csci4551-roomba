@@ -14,6 +14,8 @@ setup(
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', glob('launch/*.py')),
         ('share/' + package_name + '/worlds', glob('worlds/*.sdf')),
+        ('share/' + package_name + '/worlds/media/heightmaps', glob('worlds/media/heightmaps/*.png')),
+        ('share/' + package_name + '/worlds/media/textures', glob('worlds/media/textures/*.png')),
         ('share/' + package_name + '/config', glob('config/*')),
     ],
     install_requires=['setuptools'],
