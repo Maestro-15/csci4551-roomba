@@ -23,7 +23,7 @@ all_chunks = [
     if chunk is not None
 ]
 
-model_manager.spawn_chunks(all_chunks)
+model_manager.spawn_chunks(all_chunks, representation="mesh")
 
 # Remove node and shutdown ROS 2
 model_manager.destroy_node()
