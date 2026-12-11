@@ -85,4 +85,8 @@ def generate_launch_description():
             parameters=[{'use_sim_time': True}],
             condition=IfCondition(LaunchConfiguration('show_rviz')),
         ),
+        Node(
+            package='roomba_sensors', executable='scan_filter', name='scan_filter',
+            parameters=[{'use_sim_time': True}],
+        ),
     ])
