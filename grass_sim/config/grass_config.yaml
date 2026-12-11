@@ -2,9 +2,9 @@ terrain:
   heightmap: "worlds/lawn_world/media/heightmaps/Heightmap3.png"
   size:
     # Heightmap must be square with sides 2^n+2 long
-    x: 20.0 #meters
-    y: 20.0 #meters
-    z: 1.5 # Max height of heightmap in meters
+    x: 8.0 # meters, must match <size> in lawn_world.sdf
+    y: 8.0 # meters, must match <size> in lawn_world.sdf
+    z: 0.25 # Max height of heightmap in meters, must match <size> in lawn_world.sdf
 
 grass:
   cell_size: 0.1 # Length of one side of square cell in meters

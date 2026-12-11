@@ -60,3 +60,4 @@ class GrassChunk:
         #Gazebo Model Information
         self.model_name = f'grass_chunk_{row}_{column}'
         self.spawned = False
+        self.spawned_state: ChunkState | None = None
