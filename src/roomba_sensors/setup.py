@@ -35,6 +35,7 @@ setup(
             'sensor_view = roomba_sensors.sensor_view:main',
             'lidar_watch = roomba_sensors.lidar_watch:main',
                 'depth_watch = roomba_sensors.depth_watch:main',
+            'scan_filter = roomba_sensors.scan_filter:main',
         ],
     },
 )

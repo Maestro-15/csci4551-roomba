@@ -52,24 +52,29 @@ Works on Ubuntu 24.04, or Windows through WSL2 with Ubuntu 24.04.
 
    Run `source /opt/ros/jazzy/setup.bash` and `source install/setup.bash` in every new terminal.
 
-## Option 2: Docker (any Linux)
+## Option 2: Docker (macOS, Windows, any Linux)
 
-Use this if you are not on Ubuntu 24.04. The image is Ubuntu 24.04 with everything above installed.
+Use this if you are not on Ubuntu 24.04. The image is Ubuntu 24.04 with everything above installed,
+and builds on Intel and Apple Silicon.
 
 ```
 git clone https://github.com/Maestro-15/csci4551-roomba.git
 cd csci4551-roomba
-docker build -t csci4551-roomba:jazzy .
-./enter.sh
+./enter_vnc.sh
 colcon build --symlink-install
 source install/setup.bash
 ```
 
-`./enter.sh` opens a shell in the container, or a second shell if it is already running. The
-repo is mounted at `/ws`, so edits on your machine show up inside.
+`./enter_vnc.sh` builds the image the first time (several minutes), then opens a shell in the
+container. Run it again for a second shell. Gazebo and RViz windows show up in your browser at
+http://localhost:6080/vnc.html?autoconnect=true&resize=scale. Rendering is done on the CPU, so the
+sim runs slower than on a native install.
 
-`enter.sh` is set up for an NVIDIA GPU. Without one, delete `--gpus all` and the three
-`NVIDIA`/`__NV`/`__GLX` lines from the `docker run` command in `enter.sh`.
+The repo is mounted at `/ws`, so edits on your machine show up inside. The container keeps its own
+`build/` and `install/` in Docker volumes, so they don't mix with a build on your machine.
+
+On Linux with an NVIDIA GPU, `./enter.sh` shows the windows on your own display instead and
+renders on the GPU. Build the image first with `docker build -t csci4551-roomba:jazzy .`.
 
 ## Running it
 
