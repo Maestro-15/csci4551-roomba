@@ -82,7 +82,7 @@
     <text x="846" y="176">grid</text>
     <text x="676" y="238">global costmap</text>
     <text x="846" y="318">NavigateToPose goal</text>
-    <text x="400" y="470">/cmd_vel drives the wheels (Nav2 is the "movement node")</text>
+    <text x="400" y="470">/cmd_vel drives the wheels</text>
     <text x="250" y="300">odometry guess</text>
   </g>
 

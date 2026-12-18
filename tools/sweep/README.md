@@ -1,14 +1,14 @@
 # Coverage sweep: accuracy and time-to-cut results
 
-This runs the mower headless (no Gazebo window, no RViz) many times, changing one setting at a time. For each run it records how much of the lawn is mowed. Start it on a lab machine and check on it later.
+`run_sweep.py` runs the mower headless (no Gazebo window, no RViz) many times, changing one setting at a time, and records how much of the lawn each run mowed. It is meant to run unattended on a lab machine.
 
-Each run uses the normal `lawn.launch.py` setup, with one change listed in `sweep.yaml`. A run stops after `sim_minutes` of simulated time, the "max sim time". Its **accuracy** is the percentage of the lawn mowed by then, as published on `/coverage/percent`.
+Each run uses the normal `lawn.launch.py` setup, with one change listed in `sweep.yaml`. A run stops after `sim_minutes` of simulated time, the "max sim time". Its accuracy is the percentage of the lawn mowed by then, as published on `/coverage/percent`.
 
 ## One-time setup on the lab machine
 
-**Step by step, with setup scripts: see [`tools/lab/README.md`](../lab/README.md).** The commands below are the manual version.
+[`tools/lab/README.md`](../lab/README.md) has step-by-step instructions that use setup scripts. The commands below are the manual version.
 
-You need ROS 2 Jazzy, Gazebo Harmonic, and the same Husarion packages used on the Mac (`rosbot_gazebo` and friends). Then build this workspace:
+You need ROS 2 Jazzy, Gazebo Harmonic, and the same Husarion packages used on the Mac (`rosbot_gazebo` and the rest). Then build this workspace:
 
 ```bash
 cd ~/csci4551-roomba            # wherever the repo is checked out
@@ -45,7 +45,7 @@ Without tmux, use `nohup` instead:
 nohup python3 tools/sweep/run_sweep.py run --out sweep_results > sweep.log 2>&1 &
 ```
 
-The default `sweep.yaml` has 9 settings × 3 repeats = 27 runs of 30 sim-minutes. With 2 in parallel, that's about 7 hours at real-time speed. To see the full list first:
+The default `sweep.yaml` has 9 settings × 2 repeats = 18 runs of 20 sim-minutes. With 2 in parallel, that is about 3 hours at real-time speed (about 10 hours on CSELabs, where each sim runs at about 0.3× real time). To see the full list first:
 
 ```bash
 python3 tools/sweep/run_sweep.py list

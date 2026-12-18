@@ -37,7 +37,7 @@ class ScanFilter(Node):
         if self.depth is None:
             return False
         if len(self.depth.ranges) != len(msg.ranges):
-            # check trust lidar and depth
+            # beam i has to mean the same angle in both scans
             self.get_logger().warn(f'depth has {len(self.depth.ranges)} beams, lidar has {len(msg.ranges)}',
                                    throttle_duration_sec=5.0)
             return False
@@ -49,19 +49,19 @@ class ScanFilter(Node):
         out = []
         dropped = 0
         for i, r in enumerate(msg.ranges):
-            if r < MIN_RANGE:  #robot body
+            if r < MIN_RANGE:  # robot body
                 out.append(math.inf)
                 continue
             angle = msg.angle_min + i * msg.angle_increment
             if not fresh or not math.isfinite(r) or r < CAM_MIN_RANGE or not camera_sees(angle):
-                out.append(r) #if out of camera range
+                out.append(r)  # camera can't judge this beam
                 continue
-            # % n wraps around and forward ahead is split i=0 and i=n-1
+            # straight ahead is split between i=0 and i=n-1, so wrap with % n
             d = min(self.depth.ranges[(i + k) % n] for k in range(-WINDOW, WINDOW + 1))
             if d <= r + MATCH_TOL:
-                out.append(r) # camera thinks something tall
+                out.append(r)  # camera sees something tall there too
             else:
-                out.append(math.inf) # nothing tall means ground hit
+                out.append(math.inf)  # nothing tall, so it hit the ground
                 dropped += 1
         msg.ranges = out
         self.pubLaser.publish(msg)

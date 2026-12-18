@@ -34,7 +34,7 @@ def log(msg):
         print(time.strftime('%H:%M:%S'), msg, flush=True)
 
 
-# ---------------------------------------------------------------- building the list of runs
+# --- building the list of runs
 def fill(template, v):
     # "{v}" in the config becomes the sweep value; yaml turns "[0.5, 0.0, 1.0]" back into a list
     return yaml.safe_load(str(template).replace('{v}', str(v)))
@@ -77,7 +77,7 @@ def share_config(name):
     return os.path.join(get_package_share_directory('roomba_sensors'), 'config', name)
 
 
-# ---------------------------------------------------------------- one run
+# --- one run
 def start(cmd, logfile, env):
     return subprocess.Popen(cmd, stdout=open(logfile, 'w'), stderr=subprocess.STDOUT, env=env,
                             start_new_session=True)
@@ -206,7 +206,7 @@ def worker(run, cfg, out, slots):
         slots.put(slot)
 
 
-# ---------------------------------------------------------------- commands
+# --- commands
 def cmd_run(args):
     cfg = yaml.safe_load(open(args.config))
     if args.repeats:

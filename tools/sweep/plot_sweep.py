@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # plots a finished (or half-finished) sweep
-#   python3 tools/sweep/plot_sweep.py sweep_results [--long sweep_results_long] [--fig-dir docs/writeup/figures]
+#   python3 tools/sweep/plot_sweep.py sweep_results [--long sweep_results_long] [--fig-dir DIR]
 # writes accuracy_vs_params, time_to_cut, robot_motion (.png/.pdf) and summary.md into sweep_results/
 # (or into --fig-dir). --long adds the long default run to the time-to-cut plot and the table.
 import argparse
@@ -84,7 +84,7 @@ def label(sweep, value):
     return LABELS.get(sweep, sweep + ' {v}').format(v=value)
 
 
-# ---------------------------------------------------------------- accuracy vs parameters
+# --- accuracy vs parameters
 def accuracy_vs_params():
     sweeps = cfg.get('sweeps', {})
     if not sweeps:
@@ -114,7 +114,7 @@ def accuracy_vs_params():
     save(fig, 'accuracy_vs_params')
 
 
-# ---------------------------------------------------------------- time to cut
+# --- time to cut
 def time_to_cut():
     defaults = [r for r in rows if r['sweep'] == 'default']
     if not defaults and not long_rows:
@@ -139,7 +139,7 @@ def time_to_cut():
     save(fig, 'time_to_cut')
 
 
-# ---------------------------------------------------------------- robot motion
+# --- robot motion
 def robot_motion():
     src = long_rows or [r for r in rows if r['sweep'] == 'default']
     if not src:
@@ -166,7 +166,7 @@ def robot_motion():
     save(fig, 'robot_motion')
 
 
-# ---------------------------------------------------------------- table
+# --- table
 def summary():
     def mins(v):
         return f'{float(v) / 60:.1f}' if v not in ('', 'None', None) else '-'

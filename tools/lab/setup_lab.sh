@@ -29,7 +29,7 @@ system_ok() {
     if [ -n "$missing" ]; then echo "system ROS is missing:$missing"; exit 1; fi )
 }
 
-# ---------------------------------------------------------------- 1. ROS 2 + Gazebo
+# --- 1. ROS 2 + Gazebo
 if [ "$MODE" = "auto" ]; then
   if system_ok; then MODE=system; else MODE=pixi; fi
 fi
@@ -53,7 +53,7 @@ else
 fi
 echo "$MODE" > "$LAB/.mode"
 
-# ---------------------------------------------------------------- 2. Husarion packages, pinned versions
+# --- 2. Husarion packages, pinned versions
 say "getting the ROSbot XL packages into $DEPS_WS/src"
 mkdir -p "$DEPS_WS/src"
 python3 - "$LAB/deps.repos" > "$DEPS_WS/repos.txt" <<'EOF'
@@ -84,7 +84,7 @@ for p in rosbot rosbot_bringup rosbot_hardware_interfaces rosbot_moveit rosbot_u
   touch "$DEPS_WS/src/rosbot_ros/$p/COLCON_IGNORE"                # hardware-only packages, not needed in sim
 done
 
-# ---------------------------------------------------------------- 3. build
+# --- 3. build
 if [ "$MODE" = "pixi" ]; then
   eval "$("$HOME/.pixi/bin/pixi" shell-hook --manifest-path "$LAB/pixi.toml")"
 else

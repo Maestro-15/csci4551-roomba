@@ -1,4 +1,4 @@
-# what the sweep runs. Every run is the default setup with ONE thing changed.
+# what the sweep runs. Every run is the default setup with one thing changed.
 # "{v}" is replaced by each value in that sweep's list.
 
 sim_minutes: 20          # each run stops after this much simulated time (the "max sim time")

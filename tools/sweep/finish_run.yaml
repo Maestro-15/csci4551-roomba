@@ -1,0 +1,19 @@
+# one run of the default setup that keeps going until the planner has nothing left to mow
+# (or 120 sim-minutes). The recorder logs Gazebo's true pose, so afterwards
+#   python3 tools/sweep/mowing_accuracy.py sweep_results_finish/runs/default_r1
+# says how many of the cells counted as mowed really were.
+#   python3 tools/sweep/run_sweep.py run --config tools/sweep/finish_run.yaml --out sweep_results_finish
+sim_minutes: 120
+stop_when_done: true
+repeats: 1
+parallel: 1
+retries: 1
+domain_id_base: 80
+startup_timeout_s: 300
+min_real_time_factor: 0.3
+planner:
+  max_run: 3.0
+  goal_cost: 60
+launch:
+  depth_veto: 'True'
+sweeps: {}

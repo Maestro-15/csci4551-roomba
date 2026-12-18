@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # How many cells the coverage tracker counted as mowed really were mowed?
 #   python3 tools/sweep/mowing_accuracy.py sweep_results_finish/runs/default_r1
-#   python3 tools/sweep/mowing_accuracy.py docs/writeup/data/run_2026-12-18
+#   python3 tools/sweep/mowing_accuracy.py <a run folder from ../FinalProject-writeup/scripts/record_run.py>
 # Needs the tracker's last grid (coverage_grid.npz) and the real path from Gazebo
 # (truth.csv from sweep_recorder.py, or poses.csv from record_run.py).
 # A cell counts as really mowed if the real path passed within --radius of its centre, the same

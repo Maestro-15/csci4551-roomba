@@ -39,7 +39,7 @@ def generate_launch_description():
     grass_launch = os.path.join(
         get_package_share_directory('grass_sim'), 'launch', 'grass_cutting.launch.py')
 
-    # added stuff for running on my mac
+    # macOS can't run the Gazebo GUI in the same process, so the server is always headless there
     on_mac = platform.system() == 'Darwin'
     gui = LaunchConfiguration('gui')
     # rosbot_gazebo only accepts 'True' or 'False' (NotSubstitution gives lowercase 'true')
@@ -91,7 +91,7 @@ def generate_launch_description():
                 'x': LaunchConfiguration('x'),
                 'y': LaunchConfiguration('y'),
                 'z': LaunchConfiguration('z'),
-                'rviz': 'False',                  # disable default
+                'rviz': 'False',                  # we start our own RViz below
             }.items(),
         ),
         ExecuteProcess(
@@ -106,7 +106,6 @@ def generate_launch_description():
             }.items(),
             condition=IfCondition(LaunchConfiguration('slam')),
         ),
-        # navigation_launch
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(nav_launch),
             launch_arguments={
@@ -159,7 +158,7 @@ def generate_launch_description():
                          'depth_veto': LaunchConfiguration('depth_veto')}],
         ),
         Node(
-            # Converts stero depth camera into a 2d laser scan so slam_toolbox can use both LiDAR and depth camera together
+            # flattens the stereo depth cloud into /depth_scan for scan_filter and the costmaps
             package='pointcloud_to_laserscan', executable='pointcloud_to_laserscan_node',
             name='depth_to_scan',
             remappings=[('cloud_in', '/oak/stereo/depth/points'), ('scan', '/depth_scan')],

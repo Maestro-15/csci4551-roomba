@@ -36,21 +36,21 @@ Use these entries as source material for the final writeup and the AI disclosure
 ## Video
 
 [video/lecture.mp4](video/lecture.mp4): about 4 minutes, animated, with voiceover. It covers phantom walls, the depth veto, the Nav2 fixes, the coverage tracker and planner, and the SLAM drift fix.
-Two shorter deep dives:
+Two shorter videos:
 
 | Video | Length | Covers |
 |---|---|---|
 | [video/bfs.mp4](video/bfs.mp4) | about 2.5 min | straight-line vs driving distance, rings, the queue and `seen` set, why first-in-first-out finds the nearest square, the real `nearest_unmowed` code line by line, tie-breaks |
 | [video/slam_fix.mp4](video/slam_fix.mp4) | about 3.5 min | odometry vs scan matching, wheel slip, the search box, how often it matched, the two-part fix, the time-matched measurement, results |
 
-Built by `video/bfs_video.py` and `video/slam_video.py`, which reuse the drawing code in `video/make_video.py`. It's built by `video/make_video.py` (run from `docs/devlog`; needs ffmpeg, Pillow and macOS `say`). Edit the `BEATS` list to change what is said or shown.
+`lecture.mp4` is built by `video/make_video.py`. `bfs.mp4` and `slam_fix.mp4` are built by `video/bfs_video.py` and `video/slam_video.py`, which reuse its drawing code. Run the scripts from `docs/devlog`; they need ffmpeg, Pillow and macOS `say`. To change what is said or shown, edit the `BEATS` list in the script.
 
 ## Writeup figures
 
-Publication-style figures (PDF + 300 dpi PNG) with ready-to-paste captions are in [../writeup/figures/](../writeup/figures/README.md). They use real Gazebo and RViz screenshots and data recorded from a 12-minute run.
+Figures for the report (PDF and 300 dpi PNG) and their captions are kept outside the repo, in a `FinalProject-writeup` folder next to it, so they are not pushed. They use Gazebo and RViz screenshots and data recorded from a 12-minute run.
 
 ## AI use (for the disclosure statement)
 
 Claude (Anthropic) was used as a tutor throughout. In each entry, "AI help" lists what Claude explained, checked or measured,
-and "My work" lists what I wrote, chose and debugged. Claude also wrote these log entries from our conversation;
-I review and edit them.
+and "My work" lists what I wrote, chose and debugged. Claude also wrote these log entries from our conversation,
+and I review and edit them.

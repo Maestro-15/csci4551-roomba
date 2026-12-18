@@ -11,10 +11,10 @@
 ## Headless test
 Ran `ros2 launch roomba_sensors lawn.launch.py gui:=False show_rviz:=False`.
 
-1. **With the unfinished `scan_filter.py`:** it crashed on the first scan (`AttributeError: 'ScanFilter' object has no attribute 'pub'`).
+1. With the unfinished `scan_filter.py`, it crashed on the first scan (`AttributeError: 'ScanFilter' object has no attribute 'pub'`).
    With no scans, slam_toolbox never published the `map` frame. The planner timed out waiting for `map -> base_link`,
-   and Nav2's lifecycle manager aborted the whole startup. Lesson: one crashed node upstream can take down everything that depends on its data.
-2. **With the committed `scan_filter.py`:** all Nav2 nodes went active. A goal to (1.0, 0.5) in the `map` frame returned
+   and Nav2's lifecycle manager aborted the whole startup. One crashed node upstream took down everything that depends on its data.
+2. With the committed `scan_filter.py`, all Nav2 nodes went active. A goal to (1.0, 0.5) in the `map` frame returned
    `SUCCEEDED`. The robot moved from (0, 0) to about (0.67, 0.23) in odometry coordinates. The difference is the 0.25 m goal
    tolerance plus the offset between the `map` and `odom` frames.
 
@@ -48,17 +48,17 @@ flowchart TD
 1. Spawns on the fenced lawn and sits still.
 2. I click a goal pose in RViz.
 3. Nav2 plans a path on the SLAM map, drives it, and slows or stops near obstacles. SLAM keeps adding to the map as it moves.
-4. It reaches the goal and stops. It has no memory of where it has been, no idea of "mowed", and it ignores the depth camera.
+4. It reaches the goal and stops. It does not track where it has been or what is mowed, and it ignores the depth camera.
 
 ### Inside the Nav2 box
 `bt_navigator` (receives the goal) -> `planner_server` (NavFn, global costmap: SLAM map + lidar + inflation) ->
 `controller_server` (MPPI, 3x3 m local costmap) -> `velocity_smoother` -> `collision_monitor` -> `/cmd_vel` -> wheel controller.
 `behavior_server` runs recoveries (spin, back up).
-There is no separate "movement node": Nav2's controller already drives the wheels.
+There is no separate "movement node": Nav2's controller already drives the wheels. (Later on 2026-12-18, Lakshya's `motion_control` was merged from main and runs with `drive:=roam` or `drive:=pattern`.)
 
 ## What each package does
 
-**In our repo**
+### In our repo
 
 | Package | What it does | Used by `lawn.launch.py`? |
 |---|---|---|
@@ -66,7 +66,7 @@ There is no separate "movement node": Nav2's controller already drives the wheel
 | `roomba_motion` | `motion_control`: reactive driver (forward, turn away from obstacles, stuck recovery). | No. It would fight Nav2 over `/cmd_vel`. |
 | `grass_sim` | Lawn world files plus the grass system (cell grid, chunk spawner, config). | Only the world file `lawn_world_fence.sdf` |
 
-**Installed, not in our repo**
+### Installed, not in our repo
 - Husarion `rosbot_gazebo`, `rosbot_controller`, `rosbot_localization`: spawn the robot, run the mecanum wheel controller (subscribes to `/cmd_vel`, publishes `odometry/wheels`) and the EKF.
 - `ros_gz_bridge`: copies topics between Gazebo and ROS.
 - `robot_state_publisher`: publishes where each sensor sits on the robot (TF).
@@ -79,5 +79,5 @@ There is no separate "movement node": Nav2's controller already drives the wheel
 - Phantom SLAM walls not diagnosed yet. `inflation_radius: 0.7` keeps the robot far from the fence.
 
 ## AI help / my work
-- **AI help:** checked git state, ran the headless tests, measured the result, explained the graph and packages.
-- **My work:** the Nav2 configuration fixes and `scan_filter` (see [earlier work](earlier-work.md)).
+- AI help: checked git state, ran the headless tests, measured the result, explained the graph and packages.
+- My work: the Nav2 configuration fixes and `scan_filter` (see [earlier work](earlier-work.md)).

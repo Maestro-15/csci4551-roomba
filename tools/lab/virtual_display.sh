@@ -1,10 +1,9 @@
 # starts (or reuses) a private virtual X display so Gazebo can render the lidar and cameras on the CPU.
-# Sourced by env.sh when the GPU isn't accessible (the normal case over SSH on CSELabs machines).
-#
-# Why: Gazebo's --headless-rendering needs the GPU device, which only the person at the console may use.
+# env.sh sources this when the GPU isn't accessible (the normal case over SSH on CSELabs machines).
+# Gazebo's --headless-rendering needs the GPU device, which only the person at the console may use.
 # On a virtual X display Mesa's llvmpipe gives OpenGL 4.5, which Gazebo's renderer accepts.
-# Uses ThinLinc's Xvnc (installed on CSELabs machines) or Xvfb if present. There is no network listener:
-# only a unix socket in your home folder, readable by you alone.
+# Uses ThinLinc's Xvnc (installed on CSELabs machines), or Xvfb if present. No network listener,
+# only a unix socket in your home folder that only you can read.
 
 _xvnc=""
 for _x in /opt/thinlinc/libexec/Xvnc "$(command -v Xvnc 2>/dev/null)"; do [ -x "$_x" ] && { _xvnc="$_x"; break; }; done

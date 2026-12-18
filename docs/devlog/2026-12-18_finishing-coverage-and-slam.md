@@ -5,7 +5,7 @@ That entry ended with step 1 done (the `depth_to_scan` node) and step 2 (the vet
 
 ![Pipeline](diagrams/mowing_pipeline.svg)
 
-## What was left, and where it is now
+## Status of the remaining items
 
 | Item | Where | Status |
 |---|---|---|
@@ -23,11 +23,11 @@ Everything starts with one command:
 ros2 launch roomba_sensors lawn.launch.py
 ```
 
-Useful switches: `drive:=none` (drive with RViz goals yourself; `drive:=roam` and `drive:=pattern` run Lakshya's motion_control), `depth_veto:=False` (turn the camera check off to compare).
+Switches: `drive:=none` (drive with RViz goals yourself; `drive:=roam` and `drive:=pattern` run Lakshya's motion_control), `depth_veto:=False` (turn the camera check off to compare).
 
 ## Animations
 
-Open these in a browser (double-click the file). Each one has play, pause and step controls.
+Open these in a browser (double-click the file). Each has play, pause and step controls.
 
 | File | Shows |
 |---|---|
@@ -35,13 +35,13 @@ Open these in a browser (double-click the file). Each one has play, pause and st
 | [animations/coverage.html](animations/coverage.html) | The coverage planner's real rules on a small lawn: BFS rings, the stripe stretch, driving, the `tried` marks |
 | [animations/slam_drift.html](animations/slam_drift.html) | Same drive and wheel slip under the old and new SLAM settings, showing where ghost fences come from |
 
-For a written report, take screenshots or a screen recording (Cmd+Shift+5 on a Mac).
+For the written report, take screenshots or a screen recording (Cmd+Shift+5 on a Mac).
 
 ---
 
 ## 1. The depth veto (step 2 of the depth plan)
 
-The rule (from yesterday), now in code:
+The rule from yesterday, now in code:
 
 ```
 for every lidar beam i:
@@ -52,24 +52,26 @@ for every lidar beam i:
     otherwise                                -> drop (lidar hit the ground)
 ```
 
-How each piece works:
+Step 1 made `/depth_scan` use the lidar's exact angles, so `self.depth.ranges[i]` and `msg.ranges[i]` point the same way. The code checks that both lists have the same length; if they don't, it warns and skips the veto instead of comparing wrong directions.
 
-- **Same index = same direction.** Step 1 made `/depth_scan` use the lidar's exact angles, so `self.depth.ranges[i]` and `msg.ranges[i]` point the same way. The code also checks that both lists have the same length. If they don't, it warns and skips the veto instead of comparing wrong directions.
-- **Which beams the camera sees.** `camera_sees(angle)` is `abs(angle) > pi - 28°`. The laser frame is turned 180°, so the front is at ±π. 28° instead of 30° leaves a little margin at the edges of the picture.
-- **Fresh enough.** `stamp_to_sec(stamp) = sec + nanosec * 1e-9`. The scans are compared with `abs(lidar - depth) < 0.3 s`. That's your `compare_timestamps`, with one fix: it was called as `self.compare_timestamps(self, msg, ...)`, which passes `self` twice.
-- **Look at the neighbours too.** The code takes the nearest depth reading over beams i−4 … i+4 (±0.5°). The two sensors aren't in exactly the same place, so an edge can land one or two beams over. `(i + k) % n` wraps around, because straight ahead is split between i = 0 and i = 2999.
-- **Count what we drop.** The node logs `dropped N ground hits`, at most once every 2 s.
+`camera_sees(angle)` is `abs(angle) > pi - 28°`. The laser frame is turned 180°, so the front is at ±π. Using 28° instead of 30° leaves a margin at the edges of the picture.
 
-**Proof it does the right thing.** A probe printed lidar and depth side by side for the same beams while the robot mowed:
+`stamp_to_sec(stamp) = sec + nanosec * 1e-9`. The scans count as fresh if `abs(lidar - depth) < 0.3 s`. This is the original `compare_timestamps` with one fix: it was called as `self.compare_timestamps(self, msg, ...)`, which passes `self` twice. If the depth scan is old the camera may be looking somewhere else because the robot turned, so the beam is kept. Dropping a beam can delete a real wall, while keeping one only risks a phantom.
+
+The code takes the nearest depth reading over beams i-4 to i+4 (±0.5°). The two sensors aren't in the same place, so an edge can land one or two beams over. `(i + k) % n` wraps around because straight ahead is split between i = 0 and i = 2999.
+
+The node logs `dropped N ground hits`, at most once every 2 s.
+
+A probe printed lidar and depth side by side for the same beams while the robot mowed:
 
 | What happened | lidar `r` | depth `d` | Veto says |
 |---|---|---|---|
 | Facing the fence | 2.05, 2.15, 2.29 | 2.07, 2.14, 2.24 | keep (agree within ~0.1 m) |
 | Facing a rise in the lawn | 1.90, 1.86, 1.88, 1.98 (a smooth arc) | 4.22, 4.57, 4.93, 5.27 (the fence) | drop: the lidar hit grass |
 
-The second row is exactly a phantom wall. The lidar plane clipped the ground about 1.9 m ahead, while the camera looked over the bump and saw the fence 4+ m away.
+The second row is a phantom wall. The lidar plane clipped the ground about 1.9 m ahead, while the camera looked over the bump and saw the fence 4+ m away.
 
-We also measured how much the robot tilts while driving: pitch −2.8°…+1.1°, roll under 1.5°. So the phantom walls come from **the ground rising ahead**, not from the robot leaning.
+Robot tilt while driving was also measured: pitch −2.8° to +1.1°, roll under 1.5°. That is too little to cause the phantom walls, so they come from the ground rising ahead.
 
 ---
 
@@ -79,7 +81,7 @@ We also measured how much the robot tilts while driving: pitch −2.8°…+1.1°
 |---|---|---|---|
 | `bt_navigator.odom_topic` | `/odom` | `/odometry/filtered` | Nothing publishes `/odom`. The EKF publishes `/odometry/filtered`. |
 | `controller_server.odom_topic` | (default `odom`) | `/odometry/filtered` | Same. The controller reads the robot's current speed from here. |
-| `velocity_smoother.odom_topic` | `odom` | `/odometry/filtered` | Same (only used in closed-loop mode, but now it's right). |
+| `velocity_smoother.odom_topic` | `odom` | `/odometry/filtered` | Same (only used in closed-loop mode). |
 | costmaps `observation_sources` | `scan` | `scan depth` | Adds the camera ("stereo depth in the costmap"). |
 | MPPI `wz_max` | 1.9 rad/s | 1.0 rad/s | Fast spins hurt SLAM (section 5). |
 | smoother max/min turn rate | ±2.0 | ±1.0 | Must match the controller. |
@@ -96,10 +98,9 @@ depth:
   ...
 ```
 
-Two choices here matter:
+The source is `/depth_scan` rather than the raw point cloud. The raw cloud has about 770,000 points, 10 times a second, and the costmap would have to move each one into the map frame and filter it by height. `/depth_scan` is already filtered to tall things (0.18 to 1.0 m above the lidar), relative to the robot. That works better on a sloped lawn, where height in the map frame doesn't mean tall.
 
-- **Why `/depth_scan` and not the raw point cloud?** The raw cloud has about 770,000 points, 10 times a second. The costmap would have to move each one into the map frame and filter it by height. `/depth_scan` is already filtered to "tall things" (0.18–1.0 m above the lidar), and the filtering is done relative to the robot. That's better on a sloped lawn, where height measured in the map frame doesn't mean "tall".
-- **Why `inf_is_valid: False`?** `/depth_scan` is `inf` in the 300° the camera can't see. If the costmap read `inf` as "the beam went all the way and hit nothing", it would erase every lidar obstacle behind and beside the robot.
+`inf_is_valid` is False because `/depth_scan` is `inf` in the 300° the camera can't see. If the costmap read `inf` as "the beam went all the way and hit nothing", it would erase every lidar obstacle behind and beside the robot.
 
 Both costmaps now log `Subscribed to Topics: scan depth`.
 
@@ -107,18 +108,14 @@ Both costmaps now log `Subscribed to Topics: scan depth`.
 
 ## 3. `coverage_tracker`: what has been mowed
 
-**Idea:** split the lawn into 0.25 m squares and remember which ones the mower has driven over.
+The lawn is split into 0.25 m squares, and the tracker remembers which ones the mower has driven over.
 
-- Ten times a second it asks TF where `base_link` is in `map`. It marks every square whose centre is within `mow_radius` (0.2 m) of the robot.
-- Squares have fixed global ids: `ix = floor(x / 0.25)`, `iy = floor(y / 0.25)`. These ids don't change when SLAM grows the map. The mowed set is just a Python `set` of `(ix, iy)`.
-- Once a second it turns the 5 cm SLAM map into 0.25 m squares. Each square holds 5×5 = 25 SLAM pixels.
-  - **blocked (100)** if any of them is a wall.
-  - **grass (0)** if at least half are free.
-  - otherwise **unknown (−1)**.
-  - Then any square the robot has driven over becomes **mowed (50)**.
+- Ten times a second it asks TF where `base_link` is in `map` and marks every square whose centre is within `mow_radius` (0.2 m) of the robot.
+- Squares have fixed global ids: `ix = floor(x / 0.25)`, `iy = floor(y / 0.25)`. These don't change when SLAM grows the map. The mowed set is a Python `set` of `(ix, iy)`.
+- Once a second it turns the 5 cm SLAM map into 0.25 m squares, each holding 5×5 = 25 SLAM pixels. A square is blocked (100) if any pixel is a wall, grass (0) if at least half are free, and unknown (−1) otherwise. Any square the robot has driven over then becomes mowed (50).
 - It publishes `/coverage/grid` (an OccupancyGrid, shown in RViz as "Coverage") and `/coverage/percent`.
 
-Numpy does the 5 cm → 25 cm step in one go with `np.add.at`: it counts free and wall pixels per square without a Python loop.
+`np.add.at` does the 5 cm to 25 cm step in one call, counting free and wall pixels per square without a Python loop.
 
 ![Coverage grid after a few minutes](diagrams/coverage_grid_example.png)
 
@@ -130,12 +127,12 @@ Numpy does the 5 cm → 25 cm step in one go with `np.add.at`: it counts free an
 
 Every second, if Nav2 isn't busy:
 
-1. **Breadth-first search (BFS) from the robot's square.** Check every square 1 step away, then 2 steps, and so on, moving only through squares the robot can drive on. The first unmowed square it reaches is the **nearest one by driving distance**: the search goes around walls, not through them.
-2. **Stretch it into a stripe.** From that square, keep going along x (+x or −x, whichever is longer) while the next square is also unmowed, up to 3 m. The far end is the goal. That turns "nearest square" into **lawn stripes**, back and forth like a real mower.
-3. **Send the goal to Nav2** as a `NavigateToPose` action, facing the way the robot will drive. This is the link between our code and the movement: Nav2 plans the path and drives the wheels.
-4. **When Nav2 answers** (reached, failed, or more than 60 s), add that square to a `tried` set so it's never picked again. Then go back to step 1.
+1. Breadth-first search (BFS) from the robot's square. It checks every square 1 step away, then 2 steps, and so on, moving only through squares the robot can drive on. The first unmowed square it reaches is the nearest by driving distance, since the search goes around walls.
+2. Stretch it into a stripe. From that square, keep going along x (+x or −x, whichever is longer) while the next square is also unmowed, up to 3 m. The far end is the goal. This gives back-and-forth stripes instead of single squares.
+3. Send the goal to Nav2 as a `NavigateToPose` action, facing the way the robot will drive. This is the link between our code and the movement: Nav2 plans the path and drives the wheels.
+4. When Nav2 answers (reached, failed, or more than 60 s), add that square to a `tried` set so it's never picked again, then go back to step 1.
 
-Small example (R = robot, . = unmowed, # = mowed, X = wall):
+Example (R = robot, . = unmowed, # = mowed, X = wall):
 
 ```
 row 2   .  .  .  .  .
@@ -157,26 +154,26 @@ Rules that stop it getting stuck:
 
 ---
 
-## 5. The real problem: the SLAM map drifted
+## 5. SLAM map drift
 
-Once everything was connected, the robot mowed, but the SLAM map grew **copies of the fence**, shifted and rotated by about 10°:
+Once everything was connected the robot mowed, but the SLAM map grew copies of the fence, shifted and rotated by about 10°:
 
 ![Map before the fix: ghost fences](diagrams/map_before_slam_tuning.png)
 
-Here's how we found the cause, one measurement at a time:
+Each suspect was checked with a measurement:
 
 | Question | How we checked | Answer |
 |---|---|---|
 | Is the veto causing it? | Same run with `depth_veto:=False` | No. Ghost fences either way. |
 | Is the robot tilting? | IMU roll/pitch while mowing | Barely (< 3°). |
-| Is the heading wrong? | Compared Gazebo's true pose with TF at the **same sim timestamp** | Odometry heading within 1° (the IMU is good). |
-| Is the position wrong? | Same probe | Odometry is off by 1–4 m after 2 min (mecanum wheels slip on grass). SLAM was usually within 0.3 m, but sometimes 0.6–0.8 m off. |
+| Is the heading wrong? | Compared Gazebo's true pose with TF at the same sim timestamp | Odometry heading within 1° (the IMU is good). |
+| Is the position wrong? | Same probe | Odometry is off by 1-4 m after 2 min (mecanum wheels slip on grass). SLAM was usually within 0.3 m, but sometimes 0.6-0.8 m off. |
 
-So **SLAM mostly fixes the wheel slip, but sometimes it doesn't**. The scans it adds during those moments draw the ghost fences.
+SLAM corrects most of the wheel slip but not all of it. The scans it adds while it is off draw the ghost fences.
 
-Why it sometimes fails: slam_toolbox only matches a new scan after **0.5 m of driving or 0.5 rad of turning**, and only searches **±0.25 m** around the odometry guess. If the wheels slip more than 0.25 m between two matches, the right answer is outside the search area. SLAM then trusts the bad odometry.
+slam_toolbox only matches a new scan after 0.5 m of driving or 0.5 rad of turning, and only searches ±0.25 m around the odometry guess. If the wheels slip more than 0.25 m between two matches, the right answer is outside the search area and SLAM trusts the bad odometry.
 
-The fix, in `my_slam.yaml`, is to match more often and search a bit wider:
+The fix in `my_slam.yaml` matches more often and searches wider:
 
 | Setting | Before | After |
 |---|---|---|
@@ -189,9 +186,9 @@ Measured every 2 s over about 2.5 minutes of mowing (68 samples before, 70 after
 | | Mean SLAM error | Worst SLAM error | Samples over 0.3 m | Mean odometry error |
 |---|---|---|---|---|
 | Before | 0.24 m | 0.82 m | 27 % | 1.69 m |
-| After | **0.09 m** | **0.28 m** | **0 %** | 3.10 m |
+| After | 0.09 m | 0.28 m | 0 % | 3.10 m |
 
-SLAM got better even though odometry was **worse** in the second run.
+SLAM got better even though odometry was worse in the second run.
 
 ![Map after the fix](diagrams/map_after_slam_tuning.png)
 
@@ -201,7 +198,7 @@ SLAM got better even though odometry was **worse** in the second run.
 
 Raw timelines: [data/drift_timeline.txt](data/drift_timeline.txt) (before) and [data/drift_timeline_tuned.txt](data/drift_timeline_tuned.txt) (after). The chart comes from `python3 data/make_slam_chart.py`.
 
-**A trick worth remembering:** to compare a robot's estimate against simulator truth, look TF up **at the timestamp in the Gazebo message**, not "now". The robot turns up to 1 rad/s, so a 0.1 s mismatch is a fake 6° error. Our first comparison showed 8–18° "errors" that were only timing.
+To compare the robot's estimate against simulator truth, look TF up at the timestamp in the Gazebo message, not "now". The robot turns up to 1 rad/s, so a 0.1 s mismatch is a fake 6° error. Our first comparison showed 8 to 18° "errors" that were only timing.
 
 ---
 
@@ -217,12 +214,12 @@ Raw timelines: [data/drift_timeline.txt](data/drift_timeline.txt) (before) and [
 
 ## 7. Known limits (for the writeup)
 
-- **Slow.** The robot averages 0.12 m/s. It turns in place about 25 % of the time and drives faster than 0.2 m/s only about 17 % of the time. In 4-minute runs it mowed 8–13 %, so the whole lawn would take roughly 30–45 minutes of sim time. The sim itself runs at real-time factor 0.97, so this is the controller's behaviour, not the computer.
-- **Never reaches 100 %.** Squares close to the fence (costmap ≥ `goal_cost`) are never targets.
-- **Veto only covers the front 56°.** Ground hits to the sides and back still get through. The SLAM fix keeps them from building up much.
-- **Veto can hide short real obstacles.** Something lower than 0.18 m above the lidar, more than 1 m ahead, gets dropped. The camera band starts above it. Once the robot is within 1 m the veto stops (the camera can't judge it), so the lidar sees it again. That's fine for a fenced lawn, but not for rocks.
-- **One run per setting.** The A/B comparisons are single runs, and runs vary (one veto-off run happened to mow more). Treat the SLAM table as strong evidence and the veto comparison as weak.
-- **Not done:** the blade/grass-cutting topics on the teammates' branches aren't merged. The planner doesn't switch a blade on or off.
+- Slow: the robot averages 0.12 m/s. It turns in place about 25 % of the time and drives faster than 0.2 m/s only about 17 % of the time. In 4-minute runs it mowed 8 to 13 %, so the whole lawn would take roughly 30 to 45 minutes of sim time. The sim runs at real-time factor 0.97, so this is the controller's behaviour and not the computer.
+- Never reaches 100 %: squares close to the fence (costmap ≥ `goal_cost`) are never targets.
+- The veto only covers the front 56°. Ground hits to the sides and back still get through; the SLAM fix keeps them from building up much.
+- The veto can hide short real obstacles. Something lower than 0.18 m above the lidar and more than 1 m ahead gets dropped, because the camera band starts above it. Within 1 m the veto stops (the camera can't judge it), so the lidar sees it again. This is fine for a fenced lawn but not for rocks.
+- One run per setting. The A/B comparisons are single runs, and runs vary (one veto-off run happened to mow more). The SLAM table is strong evidence; the veto comparison is weak.
+- When this was written, the teammates' grass-cutting code wasn't merged. It was merged later the same day from main (#9): the grass is now cut in Gazebo in every drive mode, with `blade_switch` holding the blade at a fixed level. The coverage planner still never turns the blade on or off.
 
 ## 8. Mistakes and fixes this session
 
@@ -233,30 +230,8 @@ Raw timelines: [data/drift_timeline.txt](data/drift_timeline.txt) (before) and [
 | Planner blacklisted goals Nav2 rejected at start-up | First good stripe skipped | Rejection → retry; only finished goals go in `tried` |
 | Goal yaw = stripe direction | Extra spin at the end of some goals | Yaw = direction of travel |
 | Test sim left running after "stopping" it | Nodes kept running with no parent | Start the launch in its own process group and stop the whole group |
-| Compared truth vs TF "now" | Fake 8–18° heading errors | Look TF up at the Gazebo message's timestamp |
+| Compared truth vs TF "now" | Fake 8-18° heading errors | Look TF up at the Gazebo message's timestamp |
 | Probe used time 0 when a Gazebo message had no stamp | 2 rows not time-matched (TF time 0 means "latest") | Dropped those rows. The numbers didn't change |
-
-## 9. Check yourself
-
-<details><summary>Why does the veto <em>keep</em> a lidar hit when the depth scan is old?</summary>
-
-If the camera's data is old, it might be looking somewhere else (the robot turned). Dropping a beam can delete a real wall, while keeping one only risks a phantom. So when unsure, keep.
-</details>
-
-<details><summary>Why BFS and not "closest square by straight-line distance"?</summary>
-
-The straight-line closest square might be on the other side of a wall. BFS only spreads through drivable squares, so the first one it finds is the closest one you can actually drive to.
-</details>
-
-<details><summary>Why did matching scans more often fix SLAM, when odometry got worse?</summary>
-
-SLAM only has to fix the slip that happens between two matches. Matching every 0.2 m instead of every 0.5 m means less slip builds up each time, so the right answer stays inside the ±0.4 m search area.
-</details>
-
-<details><summary>Why must <code>inf_is_valid</code> be False for the depth source?</summary>
-
-`inf` in `/depth_scan` means "the camera wasn't looking this way", not "nothing there". If the costmap treated it as a clear ray, it would erase obstacles the lidar saw everywhere the camera can't see.
-</details>
 
 ## AI help / My work
 
@@ -271,7 +246,7 @@ SLAM only has to fix the slip that happens between two matches. Matching every 0
 - Cut the long comments and docstrings from the new code so it matches the rest of the repo.
 
 **My work:**
-- Step 1 `depth_to_scan` settings (target frame, matching angles, height band 0.18–1.0, range 1–12).
+- Step 1 `depth_to_scan` settings (target frame, matching angles, height band 0.18 to 1.0, range 1 to 12).
 - The scan_filter structure and the timestamp helper.
 - The task list and the lawn design.
 - Reviewing and testing this in RViz.

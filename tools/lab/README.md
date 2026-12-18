@@ -8,7 +8,7 @@ Tested on `csel-w106-21.cselabs.umn.edu`: Ubuntu 24.04, 16 cores, 31 GB RAM. ROS
 |---|---|
 | No apt package for `pointcloud_to_laserscan` or the Husarion ROSbot XL packages, and no sudo | `setup_lab.sh` clones them at the versions on the Mac (`deps.repos`) into `~/mower_deps_ws` and builds them (about 1 minute) |
 | Over SSH you can't use the GPU (`/dev/dri/renderD128: Permission denied`), so `--headless-rendering` fails and the lidar and cameras never publish | `env.sh` sources `virtual_display.sh`. That starts a private ThinLinc `Xvnc` display (no network port, a socket only you can open) and sets `LIBGL_ALWAYS_SOFTWARE=1`, so Mesa renders on the CPU with OpenGL 4.5. `lawn.launch.py` sees `MOWER_RENDER_ON_DISPLAY=1` and runs the Gazebo server without `--headless-rendering` |
-| Each user is capped at 2500 processes and threads (`ulimit -u`). One sim uses about 600 threads | `LP_NUM_THREADS=2` keeps CPU rendering small. Run at most **3 sims at once in total** |
+| Each user is capped at 2500 processes and threads (`ulimit -u`). One sim uses about 600 threads | `LP_NUM_THREADS=2` keeps CPU rendering small. Run at most 3 sims at once in total |
 | `lawn.launch.py` passed lowercase `true` for `gz_headless_mode`, which rosbot_gazebo rejects on Linux | Fixed in the launch file |
 
 ## Steps
@@ -42,8 +42,8 @@ bash tools/lab/start_sweep.sh --config tools/sweep/sweep.yaml
 SWEEP_SESSION=mower_long SWEEP_OUT=sweep_results_long bash tools/lab/start_sweep.sh --config tools/sweep/long_run.yaml
 ```
 
-- **`sweep.yaml`:** 9 settings × 2 repeats × 20 sim-minutes, 2 at a time. That's 18 runs and about 6.5 hours, because the sim runs at about 0.45× real time with CPU rendering.
-- **`long_run.yaml`:** one 90 sim-minute run of the default setup, for the time-to-cut curve. About 3.5 hours.
+- `sweep.yaml`: 9 settings × 2 repeats × 20 sim-minutes, 2 at a time. That is 18 runs and about 10 hours, because with CPU rendering and 3 sims sharing the machine each runs at about 0.3× real time.
+- `long_run.yaml`: one 90 sim-minute run of the default setup, for the time-to-cut curve. About 5 hours.
 
 Both run in `tmux`, so you can close SSH.
 
@@ -72,8 +72,8 @@ cd ~/Documents/SyncDocs/Class/CSCI4551/FinalProject
 
 ## Other notes
 
-- **Sharing the machine:** other students may be using the same machine at the console. Three sims use nearly all 16 cores. If someone needs the machine, stop with `tmux kill-session -t mower_sweep`, and restart later (finished runs are kept).
-- **Other machines:** `setup_lab.sh pixi` installs ROS 2 itself into your home folder, for machines that have no ROS at all. It isn't needed on CSELabs.
+- Sharing the machine: other students may be using the same machine at the console. Three sims use nearly all 16 cores. If someone needs the machine, stop with `tmux kill-session -t mower_sweep`, and restart later (finished runs are kept).
+- Other machines: `setup_lab.sh pixi` installs ROS 2 itself into your home folder, for machines that have no ROS at all. It isn't needed on CSELabs.
 
 ## Files
 
