@@ -23,7 +23,7 @@ Everything starts with one command:
 ros2 launch roomba_sensors lawn.launch.py
 ```
 
-Useful switches: `coverage:=False` (drive with RViz goals yourself), `depth_veto:=False` (turn the camera check off to compare).
+Useful switches: `drive:=none` (drive with RViz goals yourself; `drive:=roam` and `drive:=pattern` run Lakshya's motion_control), `depth_veto:=False` (turn the camera check off to compare).
 
 ## Animations
 

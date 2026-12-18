@@ -2,7 +2,14 @@
 
     ros2 launch roomba_sensors lawn.launch.py
     ros2 launch roomba_sensors lawn.launch.py z:=0.5 gui:=False show_rviz:=False slam:=False nav:=False
-    ros2 launch roomba_sensors lawn.launch.py coverage:=False depth_veto:=False
+    ros2 launch roomba_sensors lawn.launch.py                   # drive:=coverage, the BFS stripe planner
+    ros2 launch roomba_sensors lawn.launch.py drive:=roam       # motion_control wanders and mows
+    ros2 launch roomba_sensors lawn.launch.py drive:=pattern pattern_text:=UMN
+    ros2 launch roomba_sensors lawn.launch.py drive:=pattern pattern_image:=/ws/my_picture.png
+    ros2 launch roomba_sensors lawn.launch.py drive:=none       # keyboard or RViz Nav2 goals
+    ros2 launch roomba_sensors lawn.launch.py grass:=False      # no grass
+    ros2 launch roomba_sensors lawn.launch.py blade:=1          # high cut
+    ros2 launch roomba_sensors lawn.launch.py depth_veto:=False
 """
 import os
 import platform
@@ -29,6 +36,8 @@ def generate_launch_description():
         get_package_share_directory('slam_toolbox'), 'launch', 'online_async_launch.py')
     nav_launch = os.path.join(
         get_package_share_directory('nav2_bringup'), 'launch', 'navigation_launch.py')
+    grass_launch = os.path.join(
+        get_package_share_directory('grass_sim'), 'launch', 'grass_cutting.launch.py')
 
     # added stuff for running on my mac
     on_mac = platform.system() == 'Darwin'
@@ -43,16 +52,30 @@ def generate_launch_description():
         server_headless = 'False'
         gz_world = '-s ' + lawn_world
 
+    drive = LaunchConfiguration('drive')
+
+    def drive_is(*modes):
+        return IfCondition(PythonExpression(["'", drive, "' in " + repr(modes)]))
+
     return LaunchDescription([
         DeclareLaunchArgument('show_rviz', default_value='True'),
         SetEnvironmentVariable('GZ_IP', '127.0.0.1'),  # keep Gazebo off the Wi-Fi
         SetEnvironmentVariable('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST'),
         DeclareLaunchArgument('slam', default_value='True'),
         DeclareLaunchArgument('nav', default_value='True'),
-        DeclareLaunchArgument('coverage', default_value='True'),
         DeclareLaunchArgument('depth_veto', default_value='True'),
         DeclareLaunchArgument('slam_params', default_value=os.path.join(share, 'config', 'my_slam.yaml')),
         DeclareLaunchArgument('nav_params', default_value=os.path.join(share, 'config', 'nav2_params.yaml')),
+        DeclareLaunchArgument('grass', default_value='True'),
+        DeclareLaunchArgument('drive', default_value='coverage',
+                              description='coverage (BFS stripe planner through Nav2), roam, pattern, '
+                                          'or none (keyboard or Nav2 goals)'),
+        DeclareLaunchArgument('pattern_text', default_value='UMN'),
+        DeclareLaunchArgument('pattern_image', default_value='',
+                              description='black and white picture; black gets mowed'),
+        DeclareLaunchArgument('pattern_size', default_value='6.0'),
+        DeclareLaunchArgument('blade', default_value='3',
+                              description='Blade level: 0 off, 1 high, 2 medium, 3 low'),
         DeclareLaunchArgument('gui', default_value='True'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
@@ -98,6 +121,38 @@ def generate_launch_description():
             parameters=[{'use_sim_time': True}],
             condition=IfCondition(LaunchConfiguration('show_rviz')),
         ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(grass_launch),
+            launch_arguments={
+                'level': LaunchConfiguration('blade'),
+                'blade_switch': PythonExpression(["'False' if '", LaunchConfiguration('drive'), "' == 'pattern' else 'True'"]),
+                'cut_radius': PythonExpression(["'0.17' if '", LaunchConfiguration('drive'), "' == 'pattern' else '0.25'"]),
+                'x': LaunchConfiguration('x'),
+                'y': LaunchConfiguration('y'),
+                'map_frame': PythonExpression(
+                    ["'map' if '", LaunchConfiguration('slam'), "'.lower() == 'true' else 'odom'"]),
+            }.items(),
+            condition=IfCondition(LaunchConfiguration('grass')),
+        ),
+        Node(
+            package='roomba_sensors', executable='depth_watch', name='depth_watch',
+            parameters=[{'use_sim_time': True}],
+            condition=drive_is('roam', 'pattern'),
+        ),
+        Node(
+            package='roomba_motion', executable='motion_control', name='motion_control',
+            output='screen',
+            parameters=[{
+                'use_sim_time': True,
+                'mode': LaunchConfiguration('drive'),
+                'pattern_text': LaunchConfiguration('pattern_text'),
+                'pattern_image': LaunchConfiguration('pattern_image'),
+                'pattern_size': LaunchConfiguration('pattern_size'),
+                'spawn_x': LaunchConfiguration('x'),
+                'spawn_y': LaunchConfiguration('y'),
+            }],
+            condition=drive_is('roam', 'pattern'),
+        ),
         Node(
             package='roomba_sensors', executable='scan_filter', name='scan_filter',
             parameters=[{'use_sim_time': True,
@@ -121,6 +176,7 @@ def generate_launch_description():
                 'use_inf': True,
             }],
         ),
+        # the tracker runs in every drive mode, so /coverage/percent compares coverage, roam and pattern
         Node(
             package='roomba_coverage', executable='coverage_tracker', name='coverage_tracker',
             parameters=[{'use_sim_time': True, 'cell_size': 0.25, 'mow_radius': 0.2}],
@@ -128,6 +184,6 @@ def generate_launch_description():
         Node(
             package='roomba_coverage', executable='coverage_planner', name='coverage_planner',
             parameters=[{'use_sim_time': True, 'goal_cost': 60, 'max_run': 3.0}],
-            condition=IfCondition(LaunchConfiguration('coverage')),
+            condition=drive_is('coverage'),
         ),
     ])

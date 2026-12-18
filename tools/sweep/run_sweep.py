@@ -114,9 +114,14 @@ def run_once(run, cfg, out, slot):
 
     planner = dict(cfg.get('planner', {}))
     planner.update(run['changes'].get('planner', {}))
-    launch_args = {'gui': 'False', 'show_rviz': 'False', 'coverage': 'False'}
+    launch_args = {'gui': 'False', 'show_rviz': 'False'}
     launch_args.update({k: str(v) for k, v in cfg.get('launch', {}).items()})
     launch_args.update({k: str(v) for k, v in run['changes'].get('launch', {}).items()})
+    # drive:=coverage is started here (with this run's planner params) instead of by the launch file;
+    # roam and pattern are started by the launch file
+    drive = launch_args.get('drive', 'coverage')
+    if drive == 'coverage':
+        launch_args['drive'] = 'none'
     if run['changes'].get('nav2'):
         launch_args['nav_params'] = params_file(share_config('nav2_params.yaml'), run['changes']['nav2'],
                                                 os.path.join(d, 'nav2_params.yaml'))
@@ -131,6 +136,7 @@ def run_once(run, cfg, out, slot):
     launch = planner_p = recorder = None
     t_start = time.time()
     status = 'ok'
+    result_note = None
     try:
         launch = start(['ros2', 'launch', 'roomba_sensors', 'lawn.launch.py'] + [f'{k}:={v}' for k, v in launch_args.items()],
                        launch_log, env)
@@ -140,8 +146,9 @@ def run_once(run, cfg, out, slot):
                 return dict(status='startup_failed')
             time.sleep(2)
         planner_args = ['--ros-args', '-p', 'use_sim_time:=true'] + sum([['-p', f'{k}:={v}'] for k, v in planner.items()], [])
-        planner_p = start(['ros2', 'run', 'roomba_coverage', 'coverage_planner'] + planner_args,
-                          os.path.join(d, 'planner.log'), env)
+        if drive == 'coverage':
+            planner_p = start(['ros2', 'run', 'roomba_coverage', 'coverage_planner'] + planner_args,
+                              os.path.join(d, 'planner.log'), env)
         recorder = start([sys.executable, os.path.join(HERE, 'sweep_recorder.py'), d, str(sim_s)],
                          os.path.join(d, 'recorder.log'), env)
         while recorder.poll() is None:
@@ -151,11 +158,18 @@ def run_once(run, cfg, out, slot):
             if log_has(launch_log, 'CRITICAL FAILURE'):
                 status = 'nav2_crashed'
                 break
+            if cfg.get('stop_when_done') and log_has(os.path.join(d, 'planner.log'), 'nothing left to mow'):
+                status = 'ok'
+                result_note = 'planner finished'
+                break
             time.sleep(5)
     finally:
         for p in (recorder, planner_p, launch):
             stop(p)
     result = {'status': status}
+    if result_note:
+        result['note'] = result_note
+    time.sleep(2)   # the recorder saves on SIGINT; give it a moment
     rec = os.path.join(d, 'recorder.json')
     if os.path.exists(rec):
         result.update(json.load(open(rec)))

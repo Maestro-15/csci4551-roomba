@@ -150,6 +150,19 @@ Visualization Manager:
       Draw Behind: false
       Value: true
 
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap (Nav2)
+      Enabled: true
+      Topic:
+        Value: /global_costmap/costmap
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        Depth: 5
+      Color Scheme: costmap
+      Alpha: 0.5
+      Draw Behind: false
+      Value: true
+
     - Class: rviz_default_plugins/Pose
       Name: Next mow goal (/coverage/next_goal)
       Enabled: true
@@ -162,6 +175,45 @@ Visualization Manager:
       Color: 255; 0; 255
       Shaft Length: 0.4
       Head Length: 0.15
+      Value: true
+
+    - Class: rviz_default_plugins/Map
+      Name: Local costmap (Nav2)
+      Enabled: true
+      Topic:
+        Value: /local_costmap/costmap
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 5
+      Color Scheme: costmap
+      Alpha: 0.7
+      Draw Behind: false
+      Value: true
+
+    - Class: rviz_default_plugins/Path
+      Name: Planned path (/plan)
+      Enabled: true
+      Topic:
+        Value: /plan
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 5
+      Color: 0; 255; 0
+      Line Style: Billboards
+      Line Width: 0.05
+      Value: true
+
+    - Class: rviz_default_plugins/Path
+      Name: Local plan (/local_plan)
+      Enabled: true
+      Topic:
+        Value: /local_plan
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 5
+      Color: 0; 120; 255
+      Line Style: Billboards
+      Line Width: 0.04
       Value: true
 
     - Class: rviz_default_plugins/Image
