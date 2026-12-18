@@ -16,7 +16,7 @@ Tested on `csel-w106-21.cselabs.umn.edu`: Ubuntu 24.04, 16 cores, 31 GB RAM. ROS
 ### 1. Copy the code over from your Mac
 
 ```bash
-rsync -az --exclude build --exclude install --exclude log --exclude 'sweep_results*' --exclude docs/devlog/video \
+rsync -az --exclude build --exclude install --exclude log --exclude 'sweep_results*' \
   ~/Documents/SyncDocs/Class/CSCI4551/FinalProject/ whit3491@csel-w106-21.cselabs.umn.edu:csci4551-roomba/
 ```
 
