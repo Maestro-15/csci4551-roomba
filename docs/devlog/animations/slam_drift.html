@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SLAM drift</title>
+<style>
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 20px auto; max-width: 1100px; color: #222; background: #fff; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 14px; color: #555; max-width: 900px; }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; }
+  .panel { border: 1px solid #ddd; border-radius: 8px; padding: 8px; }
+  .panel h2 { font-size: 15px; margin: 2px 4px 2px; }
+  .panel .cfg { font-size: 13px; color: #555; margin: 0 4px 6px; }
+  .num { font-family: Menlo, monospace; font-size: 13px; margin: 6px 4px; min-height: 36px; }
+  button, select { font-size: 14px; padding: 6px 12px; margin-right: 6px; border: 1px solid #aaa; border-radius: 5px; background: #fafafa; cursor: pointer; }
+  .legend { font-size: 13px; margin: 10px 0; }
+  .legend span { display: inline-block; margin-right: 16px; }
+  .sw { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 5px; }
+  ol { font-size: 15px; line-height: 1.5; max-width: 900px; }
+</style>
+</head>
+<body>
+<h1>Why the SLAM map grew ghost fences</h1>
+<p class="sub">Both panels replay the same drive with the same wheel slip. The only difference is how often slam_toolbox matches a scan and how far around the odometry guess it searches.</p>
+<div>
+  <button id="play">Pause</button>
+  <button id="restart">Restart</button>
+  speed <select id="speed"><option>1</option><option selected>2</option><option>4</option></select>
+</div>
+<div class="legend">
+  <span><i class="sw" style="background:#222"></i>real fence</span>
+  <span><i class="sw" style="background:#e04040"></i>fence drawn from a wrong pose (ghost)</span>
+  <span><i class="sw" style="background:#999"></i>odometry (wheels only)</span>
+  <span><i class="sw" style="background:#f08c00"></i>SLAM's idea of the robot</span>
+  <span>dashed box = search area at a match</span>
+</div>
+<div class="row">
+  <div class="panel"><h2>Before</h2><div class="cfg">match every 0.5 m, search &plusmn;0.25 m</div><svg id="a" width="500" height="500" viewBox="0 0 500 500"></svg><div class="num" id="na"></div></div>
+  <div class="panel"><h2>After</h2><div class="cfg">match every 0.2 m, search &plusmn;0.4 m</div><svg id="b" width="500" height="500" viewBox="0 0 500 500"></svg><div class="num" id="nb"></div></div>
+</div>
+<ol>
+  <li>The wheels slip on the grass, so odometry (grey) wanders off. In the real sim it was 1 to 4 m off after two minutes.</li>
+  <li>At each match, slam_toolbox takes the odometry guess and searches a small box around it for the place where the scan fits the map best.</li>
+  <li>If the real position is inside the box, the match works and SLAM snaps back (green box).</li>
+  <li>If the wheels slipped more than the box between two matches, the right answer is outside the box. The best SLAM can do is the edge of the box, so it stays partly wrong, and that scan gets drawn into the map shifted: a ghost fence (red box, red fence). Later matches pull it back.</li>
+  <li>Matching more often means less slip builds up between matches, and the bigger box catches what does. Measured in the sim: mean error 0.24 m &rarr; 0.09 m, worst 0.82 m &rarr; 0.28 m.</li>
+</ol>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const S = 50, O = 250;   // 50 px per metre, origin in the middle
+const P = (x, y) => [O + x * S, O - y * S];
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// true path: stripes inside a 8 x 8 m fence
+const path = [];
+for (let k = 0, y = -3.25; y <= 3.3; y += 0.5, k++) {
+  const xs = k % 2 ? [3.25, -3.25] : [-3.25, 3.25];
+  path.push([xs[0], y], [xs[1], y]);
+}
+const STEP = 0.02;
+const truth = [];
+for (let i = 0; i < path.length - 1; i++) {
+  const [x0, y0] = path[i], [x1, y1] = path[i + 1];
+  const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / STEP);
+  for (let j = 0; j < n; j++) truth.push([x0 + (x1 - x0) * j / n, y0 + (y1 - y0) * j / n]);
+}
+
+// the same slip for both panels: small noise all the time, plus a bump every few metres
+// where the wheels spin and odometry jumps ~0.55 m over 0.3 m of driving
+const slip = [];
+{
+  const r = rng(7);
+  let burst = 0, bdx = 0, bdy = 0, nextBurst = 2.0;
+  for (let i = 0; i < truth.length; i++) {
+    const d = i * STEP;
+    let dx = (r() - 0.5) * 0.012, dy = (r() - 0.5) * 0.012;
+    if (d > nextBurst && burst === 0) { burst = Math.round(0.3 / STEP); const a = r() * 2 * Math.PI; bdx = Math.cos(a) * 0.55 / burst; bdy = Math.sin(a) * 0.55 / burst; nextBurst = d + 2.5 + r() * 2; }
+    if (burst > 0) { dx += bdx; dy += bdy; burst--; }
+    slip.push([dx, dy]);
+  }
+}
+
+function makePanel(svgId, numId, every, half) {
+  const svg = document.getElementById(svgId), num = document.getElementById(numId);
+  return { svg, num, every: Math.round(every / STEP), half, reset() {
+    this.i = 0; this.odom = [0, 0]; this.est = [truth[0][0], truth[0][1]]; this.lastMatchOdom = [0, 0];
+    this.ghosts = []; this.boxes = []; this.matches = 0; this.fails = 0; this.errSum = 0; this.errN = 0; this.errMax = 0; this.trail = [];
+    svg.innerHTML = '';
+    el('rect', { x: 0, y: 0, width: 500, height: 500, fill: '#f3f9ef' }, svg);
+    this.gGhost = el('g', {}, svg);
+    const [fx, fy] = P(-4, 4);
+    el('rect', { x: fx, y: fy, width: 8 * S, height: 8 * S, fill: 'none', stroke: '#222', 'stroke-width': 4 }, svg);
+    this.gTrail = el('g', {}, svg);
+    this.gBox = el('g', {}, svg);
+    this.robotT = el('circle', { r: 6, fill: '#222' }, svg);
+    this.robotS = el('circle', { r: 6, fill: '#f08c00', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+  } };
+}
+
+function stepPanel(p) {
+  if (p.i >= truth.length - 1) return;
+  const [tx, ty] = truth[p.i + 1], [px0, py0] = truth[p.i];
+  const [sx, sy] = slip[p.i];
+  // odometry = true motion + slip
+  const ox = (tx - px0) + sx, oy = (ty - py0) + sy;
+  p.odom = [p.odom[0] + ox, p.odom[1] + oy];
+  p.est = [p.est[0] + ox, p.est[1] + oy];
+  p.i++;
+  if (p.i % p.every === 0) {
+    p.matches++;
+    const ex = p.est[0] - tx, ey = p.est[1] - ty;
+    const ok = Math.abs(ex) <= p.half && Math.abs(ey) <= p.half;
+    p.boxes.push({ x: p.est[0], y: p.est[1], ok, age: 0 });
+    if (ok) { p.est = [tx, ty]; }
+    else {
+      // best fit inside the box is at its edge: corrects part of the way, the rest stays wrong
+      const clamp = v => Math.max(-p.half, Math.min(p.half, v));
+      p.est = [p.est[0] - clamp(ex), p.est[1] - clamp(ey)];
+      p.fails++;
+      p.ghosts.push([p.est[0] - tx, p.est[1] - ty]);
+    }
+  }
+  const err = Math.hypot(p.est[0] - tx, p.est[1] - ty);
+  p.errSum += err; p.errN++; p.errMax = Math.max(p.errMax, err);
+  if (p.i % 10 === 0) p.trail.push([truth[0][0] + p.odom[0], truth[0][1] + p.odom[1]]);
+}
+
+function drawPanel(p) {
+  const [tx, ty] = truth[p.i];
+  let [x, y] = P(tx, ty); p.robotT.setAttribute('cx', x); p.robotT.setAttribute('cy', y);
+  [x, y] = P(...p.est); p.robotS.setAttribute('cx', x); p.robotS.setAttribute('cy', y);
+  p.gGhost.innerHTML = '';
+  for (const [ex, ey] of p.ghosts) {
+    const [gx, gy] = P(-4 + ex, 4 + ey);
+    el('rect', { x: gx, y: gy, width: 8 * S, height: 8 * S, fill: 'none', stroke: '#e04040', 'stroke-width': 1.5, opacity: 0.45 }, p.gGhost);
+  }
+  p.gTrail.innerHTML = '';
+  if (p.trail.length > 1) el('polyline', { points: p.trail.map(q => P(...q).join(',')).join(' '), fill: 'none', stroke: '#999', 'stroke-width': 1.5 }, p.gTrail);
+  p.gBox.innerHTML = '';
+  p.boxes = p.boxes.filter(b => b.age < 60);
+  for (const b of p.boxes) {
+    b.age++;
+    const [bx, by] = P(b.x - p.half, b.y + p.half);
+    el('rect', { x: bx, y: by, width: 2 * p.half * S, height: 2 * p.half * S, fill: 'none', stroke: b.ok ? '#2a2' : '#e04040', 'stroke-width': 2, 'stroke-dasharray': '4 3', opacity: 1 - b.age / 60 }, p.gBox);
+  }
+  const err = Math.hypot(p.est[0] - tx, p.est[1] - ty);
+  const odomErr = Math.hypot(truth[0][0] + p.odom[0] - tx, truth[0][1] + p.odom[1] - ty);
+  p.num.innerHTML = `matches ${p.matches}, failed ${p.fails}, ghost fences ${p.ghosts.length}<br>` +
+    `SLAM error now ${err.toFixed(2)} m, mean ${(p.errSum / Math.max(1, p.errN)).toFixed(2)} m, worst ${p.errMax.toFixed(2)} m &nbsp; | odometry error ${odomErr.toFixed(2)} m`;
+}
+
+const A = makePanel('a', 'na', 0.5, 0.25), B = makePanel('b', 'nb', 0.2, 0.4);
+let playing = true, speed = 2;
+function restart() { A.reset(); B.reset(); }
+function frame() {
+  if (playing) for (let k = 0; k < speed * 2; k++) { stepPanel(A); stepPanel(B); }
+  drawPanel(A); drawPanel(B);
+  requestAnimationFrame(frame);
+}
+document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; };
+document.getElementById('restart').onclick = restart;
+document.getElementById('speed').onchange = e => { speed = +e.target.value; };
+restart();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

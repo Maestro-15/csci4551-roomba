@@ -1,0 +1,52 @@
+# what the sweep runs. Every run is the default setup with one thing changed.
+# "{v}" is replaced by each value in that sweep's list.
+
+sim_minutes: 20          # each run stops after this much simulated time (the "max sim time")
+repeats: 2               # runs per setting, to see how much results vary
+parallel: 2              # sims at once. On CSELabs (CPU rendering) one sim is ~600 threads and the
+                         # per-user cap is 2500, so at most 3 at once in total, counting long_run.yaml
+retries: 1               # rerun a setting once if Nav2 crashes or it fails to start
+domain_id_base: 60       # parallel run i uses ROS_DOMAIN_ID = 60 + i
+startup_timeout_s: 300   # give up if Nav2 isn't active after this long
+min_real_time_factor: 0.3   # wall-clock limit per run = sim time / this + 10 min
+
+# default setup, the same as lawn.launch.py
+planner:
+  max_run: 3.0
+  goal_cost: 60
+launch:
+  depth_veto: 'True'
+
+sweeps:
+  max_run:                # longest stripe per goal (m)
+    default: 3.0
+    values: [1.0, 6.0]
+    planner:
+      max_run: '{v}'
+
+  goal_cost:              # how close to walls a goal may be (lower = further from walls)
+    default: 60
+    values: [30, 90]
+    planner:
+      goal_cost: '{v}'
+
+  max_turn_speed:         # rad/s, controller and velocity smoother
+    default: 1.0
+    values: [0.5, 1.9]
+    nav2:
+      controller_server.ros__parameters.FollowPath.wz_max: '{v}'
+      velocity_smoother.ros__parameters.max_velocity: '[0.5, 0.0, {v}]'
+      velocity_smoother.ros__parameters.min_velocity: '[-0.5, 0.0, -{v}]'
+
+  slam_match_every:       # m and rad between scan matches. 0.5 = the old setting
+    default: 0.2
+    values: [0.5]
+    slam:
+      slam_toolbox.ros__parameters.minimum_travel_distance: '{v}'
+      slam_toolbox.ros__parameters.minimum_travel_heading: '{v}'
+
+  depth_veto:
+    default: 'True'
+    values: ['False']
+    launch:
+      depth_veto: '{v}'

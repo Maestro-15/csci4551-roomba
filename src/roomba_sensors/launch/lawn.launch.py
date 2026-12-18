@@ -2,11 +2,14 @@
 
     ros2 launch roomba_sensors lawn.launch.py
     ros2 launch roomba_sensors lawn.launch.py z:=0.5 gui:=False show_rviz:=False slam:=False nav:=False
-    ros2 launch roomba_sensors lawn.launch.py grass:=False      # no grass
-    ros2 launch roomba_sensors lawn.launch.py blade:=1          # high cut
+    ros2 launch roomba_sensors lawn.launch.py                   # drive:=coverage, the BFS stripe planner
     ros2 launch roomba_sensors lawn.launch.py drive:=roam       # motion_control wanders and mows
     ros2 launch roomba_sensors lawn.launch.py drive:=pattern pattern_text:=UMN
     ros2 launch roomba_sensors lawn.launch.py drive:=pattern pattern_image:=/ws/my_picture.png
+    ros2 launch roomba_sensors lawn.launch.py drive:=none       # keyboard or RViz Nav2 goals
+    ros2 launch roomba_sensors lawn.launch.py grass:=False      # no grass
+    ros2 launch roomba_sensors lawn.launch.py blade:=1          # high cut
+    ros2 launch roomba_sensors lawn.launch.py depth_veto:=False
 """
 import os
 import platform
@@ -36,11 +39,23 @@ def generate_launch_description():
     grass_launch = os.path.join(
         get_package_share_directory('grass_sim'), 'launch', 'grass_cutting.launch.py')
 
-    # added stuff for running on my mac
+    # macOS can't run the Gazebo GUI in the same process, so the server is always headless there
     on_mac = platform.system() == 'Darwin'
     gui = LaunchConfiguration('gui')
+    # rosbot_gazebo only accepts 'True' or 'False' (NotSubstitution gives lowercase 'true')
     server_headless = 'True' if on_mac else PythonExpression(
-        ["'False' if '", gui, "'.lower() == 'true' else 'True'"])
+        ["'False' if '", gui, "'.lower() in ('true', '1') else 'True'"])
+    # lab machines over SSH: no GPU access, so --headless-rendering fails. tools/lab/virtual_display.sh
+    # sets MOWER_RENDER_ON_DISPLAY and a virtual DISPLAY; run the server only (-s) and render through it.
+    gz_world = lawn_world
+    if os.environ.get('MOWER_RENDER_ON_DISPLAY') == '1':
+        server_headless = 'False'
+        gz_world = '-s ' + lawn_world
+
+    drive = LaunchConfiguration('drive')
+
+    def drive_is(*modes):
+        return IfCondition(PythonExpression(["'", drive, "' in " + repr(modes)]))
 
     return LaunchDescription([
         DeclareLaunchArgument('show_rviz', default_value='True'),
@@ -48,9 +63,13 @@ def generate_launch_description():
         SetEnvironmentVariable('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST'),
         DeclareLaunchArgument('slam', default_value='True'),
         DeclareLaunchArgument('nav', default_value='True'),
+        DeclareLaunchArgument('depth_veto', default_value='True'),
+        DeclareLaunchArgument('slam_params', default_value=os.path.join(share, 'config', 'my_slam.yaml')),
+        DeclareLaunchArgument('nav_params', default_value=os.path.join(share, 'config', 'nav2_params.yaml')),
         DeclareLaunchArgument('grass', default_value='True'),
-        DeclareLaunchArgument('drive', default_value='none',
-                              description='none (keyboard or Nav2 goals), roam, or pattern'),
+        DeclareLaunchArgument('drive', default_value='coverage',
+                              description='coverage (BFS stripe planner through Nav2), roam, pattern, '
+                                          'or none (keyboard or Nav2 goals)'),
         DeclareLaunchArgument('pattern_text', default_value='UMN'),
         DeclareLaunchArgument('pattern_image', default_value='',
                               description='black and white picture; black gets mowed'),
@@ -67,12 +86,12 @@ def generate_launch_description():
             launch_arguments={
                 'robot_model': 'rosbot_xl',
                 'configuration': 'autonomy',      # LiDAR + depth camera
-                'gz_world': lawn_world,
+                'gz_world': gz_world,
                 'gz_headless_mode': server_headless,
                 'x': LaunchConfiguration('x'),
                 'y': LaunchConfiguration('y'),
                 'z': LaunchConfiguration('z'),
-                'rviz': 'False',                  # disable default
+                'rviz': 'False',                  # we start our own RViz below
             }.items(),
         ),
         ExecuteProcess(
@@ -82,16 +101,15 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(slam_launch),
             launch_arguments={
-                'slam_params_file': os.path.join(share, 'config', 'my_slam.yaml'),
+                'slam_params_file': LaunchConfiguration('slam_params'),
                 'use_sim_time': 'true',
             }.items(),
             condition=IfCondition(LaunchConfiguration('slam')),
         ),
-        # navigation_launch
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(nav_launch),
             launch_arguments={
-                'params_file': os.path.join(share, 'config', 'nav2_params.yaml'),
+                'params_file': LaunchConfiguration('nav_params'),
                 'use_sim_time': 'true',
             }.items(),
             condition=IfCondition(LaunchConfiguration('nav')),
@@ -118,7 +136,7 @@ def generate_launch_description():
         Node(
             package='roomba_sensors', executable='depth_watch', name='depth_watch',
             parameters=[{'use_sim_time': True}],
-            condition=IfCondition(PythonExpression(["'", LaunchConfiguration('drive'), "' != 'none'"])),
+            condition=drive_is('roam', 'pattern'),
         ),
         Node(
             package='roomba_motion', executable='motion_control', name='motion_control',
@@ -132,10 +150,39 @@ def generate_launch_description():
                 'spawn_x': LaunchConfiguration('x'),
                 'spawn_y': LaunchConfiguration('y'),
             }],
-            condition=IfCondition(PythonExpression(["'", LaunchConfiguration('drive'), "' != 'none'"])),
+            condition=drive_is('roam', 'pattern'),
         ),
         Node(
             package='roomba_sensors', executable='scan_filter', name='scan_filter',
-            parameters=[{'use_sim_time': True}],
+            parameters=[{'use_sim_time': True,
+                         'depth_veto': LaunchConfiguration('depth_veto')}],
+        ),
+        Node(
+            # flattens the stereo depth cloud into /depth_scan for scan_filter and the costmaps
+            package='pointcloud_to_laserscan', executable='pointcloud_to_laserscan_node',
+            name='depth_to_scan',
+            remappings=[('cloud_in', '/oak/stereo/depth/points'), ('scan', '/depth_scan')],
+            parameters=[{
+                'use_sim_time': True,
+                'target_frame': 'laser',
+                'min_height': 0.18,
+                'max_height': 1.0,
+                'angle_min': -3.14159,
+                'angle_max': 3.14159,
+                'angle_increment': 0.002095,
+                'range_min': 1.0,
+                'range_max': 12.0,
+                'use_inf': True,
+            }],
+        ),
+        # the tracker runs in every drive mode, so /coverage/percent compares coverage, roam and pattern
+        Node(
+            package='roomba_coverage', executable='coverage_tracker', name='coverage_tracker',
+            parameters=[{'use_sim_time': True, 'cell_size': 0.25, 'mow_radius': 0.2}],
+        ),
+        Node(
+            package='roomba_coverage', executable='coverage_planner', name='coverage_planner',
+            parameters=[{'use_sim_time': True, 'goal_cost': 60, 'max_run': 3.0}],
+            condition=drive_is('coverage'),
         ),
     ])

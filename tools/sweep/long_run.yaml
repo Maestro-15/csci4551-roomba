@@ -1,0 +1,15 @@
+# one long run of the default setup, for the "time to cut" curve. Run it next to sweep.yaml:
+#   SWEEP_SESSION=mower_long SWEEP_OUT=sweep_results_long bash tools/lab/start_sweep.sh --config tools/sweep/long_run.yaml
+sim_minutes: 90
+repeats: 1
+parallel: 1
+retries: 1
+domain_id_base: 75        # different from sweep.yaml (60+) so the two never share a domain
+startup_timeout_s: 300
+min_real_time_factor: 0.3
+planner:
+  max_run: 3.0
+  goal_cost: 60
+launch:
+  depth_veto: 'True'
+sweeps: {}

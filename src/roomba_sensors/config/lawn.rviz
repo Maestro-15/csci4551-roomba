@@ -109,6 +109,47 @@ Visualization Manager:
       Draw Behind: true
       Value: true
 
+    - Class: rviz_default_plugins/LaserScan
+      Name: Filtered scan (/scan_filtered)
+      Enabled: true
+      Topic:
+        Value: /scan_filtered
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 5
+      Size (m): 0.04
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 0; 255; 0
+      Value: true
+
+    - Class: rviz_default_plugins/LaserScan
+      Name: Depth scan (/depth_scan)
+      Enabled: true
+      Topic:
+        Value: /depth_scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 5
+      Size (m): 0.05
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 0; 170; 255
+      Value: true
+
+    - Class: rviz_default_plugins/Map
+      Name: Coverage (/coverage/grid)
+      Enabled: true
+      Topic:
+        Value: /coverage/grid
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        Depth: 1
+      Color Scheme: costmap
+      Alpha: 0.5
+      Draw Behind: false
+      Value: true
+
     - Class: rviz_default_plugins/Map
       Name: Global costmap (Nav2)
       Enabled: true
@@ -120,6 +161,20 @@ Visualization Manager:
       Color Scheme: costmap
       Alpha: 0.5
       Draw Behind: false
+      Value: true
+
+    - Class: rviz_default_plugins/Pose
+      Name: Next mow goal (/coverage/next_goal)
+      Enabled: true
+      Topic:
+        Value: /coverage/next_goal
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 1
+      Shape: Arrow
+      Color: 255; 0; 255
+      Shaft Length: 0.4
+      Head Length: 0.15
       Value: true
 
     - Class: rviz_default_plugins/Map

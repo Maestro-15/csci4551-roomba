@@ -1,0 +1,31 @@
+# Husarion ROSbot XL packages, at the exact versions used on the Mac (~/ros2_jazzy/deps_ws).
+# setup_lab.sh clones these; this file is also readable by `vcs import`.
+repositories:
+  rosbot_ros:
+    type: git
+    url: https://github.com/husarion/rosbot_ros.git
+    version: 721dd53f5592f74cac6b083b7f3eef141818c5d0   # tag 1.1.1
+  husarion_components_description:
+    type: git
+    url: https://github.com/husarion/husarion_components_description.git
+    version: 499ed5278aaa06cf89b0e5d98b06d2422c50041f
+  husarion_controllers:
+    type: git
+    url: https://github.com/husarion/husarion_controllers.git
+    version: 2b2b37a1579ae3968693a368ca7a7aaa351a41f4
+  husarion_gz_worlds:
+    type: git
+    url: https://github.com/husarion/husarion_gz_worlds.git
+    version: 4f1fdd1d09b4d524261d9c335816439c5f11fb44
+  tf_namespace_bridge:
+    type: git
+    url: https://github.com/husarion/tf_namespace_bridge.git
+    version: f6f32bcc38d72745c270ca988e6b7db4338a1b23
+  depthai-ros:
+    type: git
+    url: https://github.com/luxonis/depthai-ros.git
+    version: 7930eec2a034448d9d3a3faebfd3cd320868f899   # v2.13.0, only depthai_descriptions is built
+  pointcloud_to_laserscan:
+    type: git
+    url: https://github.com/ros-perception/pointcloud_to_laserscan.git
+    version: d71ed2ea7405249bc5f0b2e15b89434e3291b1ce   # tag 2.0.2, same as the Mac. Not in apt on CSELabs
