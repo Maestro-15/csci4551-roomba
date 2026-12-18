@@ -106,6 +106,7 @@ class GrassViewNode(Node):
                 for cell in cells:
                     offsets = write_cell_obj(mesh, cell, *offsets)
             visual = ET.SubElement(link, 'visual', name=part)
+            ET.SubElement(visual, 'cast_shadows').text = 'false'
             ET.SubElement(ET.SubElement(ET.SubElement(visual, 'geometry'), 'mesh'),
                           'uri').text = str(mesh_path)
             material = ET.SubElement(visual, 'material')
@@ -170,6 +171,12 @@ class GrassViewNode(Node):
             self.remove_model(sent.pop(old_v))
         if first and len(self.live_name) == len(self.chunks):
             self.get_logger().info('All grass chunks spawned')
+            self.refresh_timer = self.create_timer(5.0, self.refresh_all)
+
+    def refresh_all(self):
+        self.refresh_timer.cancel()
+        self.dirty.update(self.chunks)
+        self.get_logger().info('Redrawing all chunks once so they render evenly')
 
 def main(args=None):
     rclpy.init(args=args)

@@ -39,10 +39,6 @@ class GrassCell:
         }
         self.height = float(config['grass']['states'][state_names[self.state]])
 
-class ChunkState(IntEnum):
-    INACTIVE = 0
-    ACTIVE = 1
-
 # Class defining a chunk of grass cells
 class GrassChunk:
     def __init__(
@@ -50,14 +46,10 @@ class GrassChunk:
         row: int,
         column: int,
         cells: list[GrassCell],
-        state: ChunkState = ChunkState.INACTIVE,
     ):
         self.row = row
         self.column = column
         self.cells = cells
-        self.state = ChunkState(state)
 
         #Gazebo Model Information
         self.model_name = f'grass_chunk_{row}_{column}'
-        self.spawned = False
-        self.spawned_state: ChunkState | None = None
