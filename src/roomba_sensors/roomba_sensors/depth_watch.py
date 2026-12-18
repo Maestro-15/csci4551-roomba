@@ -10,6 +10,7 @@ FOCAL = 1108.5
 CENTER_ROW = 360
 CENTER_COL = 640
 CAMERA_LEFT = 0.033
+LOW_OBSTACLE_HEIGHT = 0.10
 CAMERA_FORWARD = -0.090
 HALF_WIDTH = 0.20
 
@@ -29,7 +30,7 @@ class DepthWatch(Node):
         seen = np.isfinite(grid)
         distances = np.where(seen,grid,0)
         heights = CAMERA_HEIGHT - (rows - CENTER_ROW)/FOCAL*distances
-        above_floor = seen & (heights > 0.03)
+        above_floor = seen & (heights > LOW_OBSTACLE_HEIGHT)
         # height = CAMERA_HEIGHT - (row- CENTER_ROW)/FOCAL*distance
         # print(f'distance {distance:.2f}, height {height:.2f}')
         # print(grid[650, 640])

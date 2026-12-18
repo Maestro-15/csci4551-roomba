@@ -58,14 +58,6 @@ def write_cell_obj(mesh, cell, vertex_offset=0, uv_offset=0, normal_offset=0):
     return vertex_offset + 8, uv_offset, normal_offset
 
 # Generates mesh for one cell
-def generate_cell_mesh(cell, mesh_path):
-    mesh_path = Path(mesh_path)
-    mesh_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(mesh_path, 'w') as mesh:
-        write_cell_obj(mesh, cell)
-    return mesh_path
-
-# Combines all grass cells into one chunk mesh
 def generate_chunk_mesh(chunk, mesh_path):
 
     # Set mesh generation directory
@@ -116,42 +108,3 @@ def gen_mesh_chunk_sdf(chunk, mesh_path, diffuse_path):
     return sdf
 
 # Generates a chunk with individual cell visuals (Active Chunk)
-def gen_element_chunk_sdf(chunk, diffuse_path, mesh_dir):
-    # Main SDF details
-    sdf = ET.Element('sdf', version='1.9')
-    model = ET.SubElement(sdf, 'model', name=chunk.model_name)
-    ET.SubElement(model, 'static').text = 'true'
-    link = ET.SubElement(model, 'link', name='body')
-    ET.SubElement(link, 'pose').text = '0 0 0 0 0 0'
-
-    # Create directory for individual cell meshes
-    mesh_dir = Path(mesh_dir) / f'{chunk.model_name}_cells'
-    mesh_dir.mkdir(parents=True, exist_ok=True)
-
-    for cell in chunk.cells:
-        # Generate individual cell mesh
-        cell_mesh = generate_cell_mesh(
-            cell,
-            mesh_dir / f'cell_{cell.row}_{cell.column}.obj'
-        )
-        visual = ET.SubElement(
-            link,
-            'visual',
-            name=f'cell_{cell.row}_{cell.column}'
-        )
-        # Define Elements
-        ET.SubElement(visual, 'pose').text = '0 0 0 0 0 0'
-        geometry = ET.SubElement(visual, 'geometry')
-        mesh = ET.SubElement(geometry, 'mesh')
-        ET.SubElement(mesh, 'uri').text = str(cell_mesh.resolve())
-
-        # Grass material
-        material = ET.SubElement(visual, 'material')
-        ET.SubElement(material, 'ambient').text = '1 1 1 1'
-        ET.SubElement(material, 'diffuse').text = '1 1 1 1'
-        ET.SubElement(material, 'specular').text = '1 1 1 1'
-        pbr = ET.SubElement(material, 'pbr')
-        metal = ET.SubElement(pbr, 'metal')
-        ET.SubElement(metal, 'albedo_map').text = str(Path(diffuse_path).resolve())
-        ET.SubElement(metal, 'roughness').text = '0.8'
-    return sdf

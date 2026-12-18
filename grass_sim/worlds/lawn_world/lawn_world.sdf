@@ -34,7 +34,7 @@
           <geometry>
             <heightmap>
               <uri>media/heightmaps/Heightmap3.png</uri>
-              <size>8 8 0.25</size>
+              <size>8 8 0.08</size>
               <pos>0 0 0</pos>
             </heightmap>
           </geometry>
@@ -50,7 +50,7 @@
           <geometry>
             <heightmap>
               <uri>media/heightmaps/Heightmap3.png</uri>
-              <size>8 8 0.25</size>
+              <size>8 8 0.08</size>
               <pos>0 0 0</pos>
               <!-- Grass Texture on Heightmap -->
               <texture>
