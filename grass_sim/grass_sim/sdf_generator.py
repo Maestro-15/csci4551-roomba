@@ -1,6 +1,3 @@
-import xml.etree.ElementTree as ET
-from pathlib import Path
-
 # Shared texture scale for both chunk representations
 TEXTURE_SIZE = 2.0
 
@@ -56,55 +53,3 @@ def write_cell_obj(mesh, cell, vertex_offset=0, uv_offset=0, normal_offset=0):
         uv_offset += 4
         normal_offset += 1
     return vertex_offset + 8, uv_offset, normal_offset
-
-# Generates mesh for one cell
-def generate_chunk_mesh(chunk, mesh_path):
-
-    # Set mesh generation directory
-    mesh_path = Path(mesh_path)
-    mesh_path.parent.mkdir(parents=True, exist_ok=True)
-
-    vertex_offset = 0
-    uv_offset = 0
-    normal_offset = 0
-    # creates whole chunk mesh
-    with open(mesh_path, 'w') as mesh:
-        for cell in chunk.cells:
-            vertex_offset, uv_offset, normal_offset = write_cell_obj(
-                mesh,
-                cell,
-                vertex_offset,
-                uv_offset,
-                normal_offset
-            )
-    return mesh_path
-
-
-# Generates Chunk as one mesh object (Inactive Chunk)
-def gen_mesh_chunk_sdf(chunk, mesh_path, diffuse_path):
-    # Main SDF details
-    sdf = ET.Element('sdf', version='1.9')
-    model = ET.SubElement(sdf, 'model', name=chunk.model_name)
-    ET.SubElement(model, 'static').text = 'true'
-    link = ET.SubElement(model, 'link', name='body')
-
-    # Creates visual with mesh
-    visual = ET.SubElement(link, 'visual', name='grass_mesh')
-    geometry = ET.SubElement(visual, 'geometry')
-    mesh = ET.SubElement(geometry, 'mesh')
-    ET.SubElement(mesh, 'uri').text = str(Path(mesh_path).resolve())
-
-    # Creates material
-    material = ET.SubElement(visual, 'material')
-    ET.SubElement(material, 'ambient').text = '1 1 1 1'
-    ET.SubElement(material, 'diffuse').text = '1 1 1 1'
-    ET.SubElement(material, 'specular').text = '1 1 1 1'
-
-    # Assigns grass texture
-    pbr = ET.SubElement(material, 'pbr')
-    metal = ET.SubElement(pbr, 'metal')
-    ET.SubElement(metal, 'albedo_map').text = str(Path(diffuse_path).resolve())
-    ET.SubElement(metal, 'roughness').text = '0.8'
-    return sdf
-
-# Generates a chunk with individual cell visuals (Active Chunk)
