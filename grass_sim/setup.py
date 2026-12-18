@@ -53,6 +53,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'blade_switch = grass_sim.blade_switch:main',
+            'grass_robot_node = grass_sim.grass_robot_node:main',
         ],
     },
 )

@@ -6,7 +6,7 @@ from rclpy.node import Node
 from nav_msgs.msg import Odometry
 from std_msgs.msg import Int8
 
-from grass_interfaces.msg import GrassCellUpdate, GrassCellUpdateArray
+from grass_msgs.msg import GrassCellUpdate, GrassCellUpdateArray
 from grass_sim.config_loader import load_config, load_heightmap
 from grass_sim.grass_grid import generate_cell_grid
 
