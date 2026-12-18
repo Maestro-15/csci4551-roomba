@@ -12,7 +12,9 @@ from ros_gz_interfaces.srv import DeleteEntity, SpawnEntity
 from grass_msgs.msg import GrassCellUpdateArray
 from grass_sim.config_loader import load_config, load_heightmap
 from grass_sim.grass_grid import generate_cell_grid, generate_chunk_grid
-from grass_sim.sdf_generator import generate_chunk_mesh, gen_mesh_chunk_sdf
+from grass_sim.sdf_generator import write_cell_obj
+
+MOWED_COLOR = '0.55 0.72 0.25 1'
 
 
 class GrassViewNode(Node):
@@ -89,11 +91,35 @@ class GrassViewNode(Node):
         self.version[key] = v
         name = f'grass_chunk_{key[0]}_{key[1]}_v{v}'
         chunk.model_name = name
-        mesh_path = self.out_dir / f'{name}.obj'
-        generate_chunk_mesh(chunk, mesh_path)
+        sdf = ET.Element('sdf', version='1.9')
+        model = ET.SubElement(sdf, 'model', name=name)
+        ET.SubElement(model, 'static').text = 'true'
+        link = ET.SubElement(model, 'link', name='body')
+        uncut = [c for c in chunk.cells if c.state == 0]
+        cut = [c for c in chunk.cells if c.state != 0]
+        for part, cells in (('uncut', uncut), ('cut', cut)):
+            if not cells:
+                continue
+            mesh_path = self.out_dir / f'{name}_{part}.obj'
+            with open(mesh_path, 'w') as mesh:
+                offsets = (0, 0, 0)
+                for cell in cells:
+                    offsets = write_cell_obj(mesh, cell, *offsets)
+            visual = ET.SubElement(link, 'visual', name=part)
+            ET.SubElement(ET.SubElement(ET.SubElement(visual, 'geometry'), 'mesh'),
+                          'uri').text = str(mesh_path)
+            material = ET.SubElement(visual, 'material')
+            color = '1 1 1 1' if part == 'uncut' else MOWED_COLOR
+            ET.SubElement(material, 'ambient').text = color
+            ET.SubElement(material, 'diffuse').text = color
+            ET.SubElement(material, 'specular').text = '0 0 0 1'
+            metal = ET.SubElement(ET.SubElement(material, 'pbr'), 'metal')
+            if part == 'uncut':
+                ET.SubElement(metal, 'albedo_map').text = str(self.texture)
+            ET.SubElement(metal, 'roughness').text = '1.0'
+            ET.SubElement(metal, 'metalness').text = '0.0'
         sdf_path = self.out_dir / f'{name}.sdf'
-        ET.ElementTree(gen_mesh_chunk_sdf(chunk, mesh_path, self.texture)).write(
-            sdf_path, encoding='unicode', xml_declaration=True)
+        ET.ElementTree(sdf).write(sdf_path, encoding='unicode', xml_declaration=True)
 
         req = SpawnEntity.Request()
         req.entity_factory.name = name

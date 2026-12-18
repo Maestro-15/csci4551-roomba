@@ -106,7 +106,7 @@ ros2 launch roomba_sensors lawn.launch.py drive:=pattern pattern_image:=/path/to
 - A picture must be black on white. Black gets mowed. Keep lines thick (about 5% of the picture
   width or more), simple shapes work best.
 - In Docker, the picture must be inside the repo folder (seen as `/ws/...` in the container).
-- `pattern_size:=4.0` sets the longest side in meters (default 6, keep it under 7 to stay inside
+- `pattern_size:=4.0` sets the longest side in meters (default 5, keep it under 6 to stay inside
   the fence). Smaller is faster.
 
 ### Roam and mow
@@ -138,7 +138,7 @@ You can also click **2D Goal Pose** in RViz and pick a spot; Nav2 drives there.
 | `drive` | `none` | `none` (keyboard or Nav2 goals), `roam`, or `pattern` |
 | `pattern_text` | `UMN` | Text to mow in pattern mode |
 | `pattern_image` | none | Black and white picture to mow (used instead of the text) |
-| `pattern_size` | `6.0` | Longest side of the pattern in meters |
+| `pattern_size` | `5.0` | Longest side of the pattern in meters |
 | `grass` | `True` | `False` runs the lawn without grass |
 | `blade` | `3` | Cut height when not pattern mowing: 1 high, 2 medium, 3 low |
 | `gui` / `show_rviz` | `True` | `False` hides the Gazebo or RViz window |
@@ -193,6 +193,6 @@ To see how the nodes connect, run `rqt_graph`. A screenshot is in `docs/rqt_grap
   SLAM, which is why uncut grass is 5 cm.
 - Pushing against a wall makes the wheel odometry count distance the robot never drove, and SLAM
   follows it. The collision monitor prevents this for commands sent through it.
-- Pattern detail is limited by the row spacing (0.3 m) and the 0.1 m grass cells.
+- Pattern detail is limited by the row spacing (0.2 m) and the 0.1 m grass cells.
 - The depth camera cannot see an object 7 cm tall once it is closer than about 0.54 m.
 - Avoidance has not been tested with moving obstacles.

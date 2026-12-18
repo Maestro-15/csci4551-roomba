@@ -135,7 +135,7 @@ class MotionControl(Node):
         self.declare_parameter('pattern_text', 'UMN')
         self.declare_parameter('pattern_image', '')
         self.declare_parameter('pattern_size', 5.0)
-        self.declare_parameter('row_spacing', 0.3)
+        self.declare_parameter('row_spacing', 0.2)
         self.declare_parameter('spawn_x', 0.0)
         self.declare_parameter('spawn_y', 0.0)
         self.declare_parameter('spawn_yaw', 0.0)
@@ -168,9 +168,6 @@ class MotionControl(Node):
         cmd.header.frame_id = 'base_link'
         if self.pose is None or self.state == 'DONE':
             status = 'waiting for SLAM pose' if self.pose is None else 'DONE'
-        elif self.front_obstacle_distance < PATTERN_STOP or self.low_obstacle < PATTERN_STOP:
-            status = (f'WAITING obstacle front {self.front_obstacle_distance:.2f} '
-                      f'low {self.low_obstacle:.2f}')
         else:
             x, y, yaw = self.pose
             xa, ya, xb, yb = self.segments[self.seg]
@@ -201,6 +198,12 @@ class MotionControl(Node):
                                PATTERN_SPEED)
                     blade = BLADE_ON if self.pattern.is_black(x, y) else 0
             status = f'{self.state} row {self.seg + 1}/{len(self.segments)}'
+            blocked = min(self.front_obstacle_distance, self.low_obstacle) < PATTERN_STOP
+            if blocked and cmd.twist.linear.x > 0:
+                cmd.twist.linear.x = 0.0
+                blade = 0
+                status = (f'BLOCKED {self.state} row {self.seg + 1}, turning only, front '
+                          f'{self.front_obstacle_distance:.2f} low {self.low_obstacle:.2f}')
         self.publishCmd(cmd)
         self.blade_pub.publish(Int8(data=blade))
         if status != self.last_log:

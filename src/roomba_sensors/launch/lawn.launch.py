@@ -73,7 +73,7 @@ def generate_launch_description():
         DeclareLaunchArgument('pattern_text', default_value='UMN'),
         DeclareLaunchArgument('pattern_image', default_value='',
                               description='black and white picture; black gets mowed'),
-        DeclareLaunchArgument('pattern_size', default_value='6.0'),
+        DeclareLaunchArgument('pattern_size', default_value='5.0'),
         DeclareLaunchArgument('blade', default_value='3',
                               description='Blade level: 0 off, 1 high, 2 medium, 3 low'),
         DeclareLaunchArgument('gui', default_value='True'),
@@ -125,7 +125,7 @@ def generate_launch_description():
             launch_arguments={
                 'level': LaunchConfiguration('blade'),
                 'blade_switch': PythonExpression(["'False' if '", LaunchConfiguration('drive'), "' == 'pattern' else 'True'"]),
-                'cut_radius': PythonExpression(["'0.17' if '", LaunchConfiguration('drive'), "' == 'pattern' else '0.25'"]),
+                'cut_radius': PythonExpression(["'0.12' if '", LaunchConfiguration('drive'), "' == 'pattern' else '0.25'"]),
                 'x': LaunchConfiguration('x'),
                 'y': LaunchConfiguration('y'),
                 'map_frame': PythonExpression(
