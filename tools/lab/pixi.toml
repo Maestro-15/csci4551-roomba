@@ -1,0 +1,42 @@
+# ROS 2 Jazzy + Gazebo for a Linux lab machine with no ROS and no sudo.
+# Same packages as ~/ros2_jazzy/pixi.toml on the Mac, built for linux-64 by RoboStack.
+[workspace]
+name = "mower_lab"
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-desktop = "*"
+ros-jazzy-ros-gz = "*"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+pkg-config = "*"
+make = "*"
+ninja = "*"
+git = "*"
+ros-jazzy-slam-toolbox = "*"
+ros-jazzy-navigation2 = "*"
+ros-jazzy-nav2-bringup = "*"
+ros-jazzy-robot-localization = "*"
+ros-jazzy-teleop-twist-keyboard = "*"
+ros-jazzy-teleop-twist-joy = "*"
+ros-jazzy-joy = "*"
+ros-jazzy-xacro = "*"
+ros-jazzy-controller-manager = "*"
+ros-jazzy-gz-ros2-control = "*"
+ros-jazzy-ros2-controllers = "*"
+ros-jazzy-ros2controlcli = "*"
+ros-jazzy-control-toolbox = "*"
+ros-jazzy-realtime-tools = "*"
+ros-jazzy-generate-parameter-library = "*"
+ros-jazzy-realsense2-description = "*"
+ros-jazzy-zed-description = "*"
+ros-jazzy-nav2-common = "*"
+ros-jazzy-pointcloud-to-laserscan = ">=2.0.2,<3"
+numpy = "*"
+matplotlib = "*"
+pyyaml = "*"
+pillow = "*"
+tmux = "*"

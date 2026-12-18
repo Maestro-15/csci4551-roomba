@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img">
+<title>Side view of depth camera view at 1 metre</title>
+<desc>The camera sits 0.11 m above the lidar and sees 18 degrees up and down. At 1 m away it sees from 0.21 m below to 0.43 m above the lidar plane on the fence.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5E5E5E" stroke-width="1.5"/></marker>
+</defs>
+<rect width="680" height="420" fill="#FFFFFF"/>
+<rect x="520" y="40" width="12" height="330" rx="2" fill="none" stroke="#5E5E5E" stroke-width="0.5"/>
+<rect x="520" y="88" width="12" height="256" rx="2" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.5"/>
+<line x1="120" y1="260" x2="518" y2="260" stroke="#5E5E5E" stroke-width="0.5" stroke-dasharray="5 4"/>
+<line x1="124" y1="214" x2="518" y2="89" stroke="#1D9E75" stroke-width="1"/>
+<line x1="124" y1="218" x2="518" y2="343" stroke="#1D9E75" stroke-width="1"/>
+<circle cx="120" cy="216" r="5" fill="#1D9E75"/>
+<circle cx="120" cy="260" r="5" fill="#5E5E5E"/>
+<g fill="#444444" dominant-baseline="central">
+<text x="108" y="216" text-anchor="end">Camera</text>
+<text x="108" y="260" text-anchor="end">Lidar</text>
+<text x="128" y="240">0.11 m</text>
+<text x="230" y="160">18° up</text>
+<text x="230" y="300">18° down</text>
+<text x="548" y="88">Top +0.43 m</text>
+<text x="548" y="260">Lidar plane 0 m</text>
+<text x="548" y="344">Bottom −0.21 m</text>
+<text x="548" y="56">Fence (1 m tall)</text>
+<text x="320" y="404" text-anchor="middle">r = 1 m</text>
+</g>
+<line x1="120" y1="221" x2="120" y2="255" stroke="#5E5E5E" stroke-width="0.5"/>
+<line x1="122" y1="386" x2="518" y2="386" stroke="#5E5E5E" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+</svg>

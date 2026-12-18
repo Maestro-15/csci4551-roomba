@@ -7,3 +7,6 @@ __pycache__/
 frames_*.pdf
 frames_*.gv
 .DS_Store
+sweep_results/
+tools/lab/.mode
+.~lock.*#
