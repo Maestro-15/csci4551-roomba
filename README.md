@@ -44,7 +44,7 @@ Works on Ubuntu 24.04, or Windows through WSL2 with Ubuntu 24.04.
    ```
    sudo apt update
    sudo apt install ros-jazzy-desktop ros-jazzy-ros-gz ros-jazzy-rosbot-gazebo \
-     ros-jazzy-slam-toolbox ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
+     ros-jazzy-slam-toolbox ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-pointcloud-to-laserscan \
      ros-jazzy-teleop-twist-keyboard python3-colcon-common-extensions python3-numpy python3-pil
    ```
 
