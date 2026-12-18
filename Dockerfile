@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       ros-jazzy-slam-toolbox \
       ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
       ros-jazzy-robot-localization \
+      ros-jazzy-pointcloud-to-laserscan \
       ros-jazzy-teleop-twist-keyboard \
       ros-jazzy-xacro \
       ros-jazzy-rqt-image-view \
