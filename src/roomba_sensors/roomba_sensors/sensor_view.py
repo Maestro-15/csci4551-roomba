@@ -5,11 +5,10 @@ import math
 import numpy as np
 import rclpy
 from nav_msgs.msg import Odometry
-from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image, Imu, LaserScan
-from tf2_ros import Buffer, TransformException, TransformListener
+from tf2_ros import Buffer, TransformListener
 
 
 MIN_RANGE = 0.20  # closer LiDAR hits are the robot's own body (measured up to 0.18 m)
@@ -64,13 +63,11 @@ class SensorView(Node):
 
     def find_lidar_yaw(self):
         if self.lidar_yaw is None and self.scan is not None:
-            try:
+            if self.tf_buffer.can_transform('base_link', self.scan.header.frame_id, rclpy.time.Time()):
                 q = self.tf_buffer.lookup_transform(
                     'base_link', self.scan.header.frame_id, rclpy.time.Time()).transform.rotation
                 self.lidar_yaw = math.atan2(2 * (q.w * q.z + q.x * q.y),
                                             1 - 2 * (q.y * q.y + q.z * q.z))
-            except TransformException:
-                pass
 
     def closest_in_direction(self, direction, half_width=math.radians(20)):
         """Closest LiDAR hit around a direction relative to the robot's front."""
@@ -113,13 +110,9 @@ class SensorView(Node):
 def main():
     rclpy.init()
     node = SensorView()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass
-    finally:
-        node.destroy_node()
-        rclpy.try_shutdown()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
