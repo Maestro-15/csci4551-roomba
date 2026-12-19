@@ -139,10 +139,14 @@ class MotionControl(Node):
         self.declare_parameter('spawn_x', 0.0)
         self.declare_parameter('spawn_y', 0.0)
         self.declare_parameter('spawn_yaw', 0.0)
-        mask = load_mask(str(self.get_parameter('pattern_image').value),
-                         str(self.get_parameter('pattern_text').value))
-        self.pattern = Pattern(mask, float(self.get_parameter('pattern_size').value))
-        self.segments = self.pattern.rows(float(self.get_parameter('row_spacing').value))
+        image_path = str(self.get_parameter('pattern_image').value)
+        text = str(self.get_parameter('pattern_text').value)
+        size = float(self.get_parameter('pattern_size').value)
+        spacing = float(self.get_parameter('row_spacing').value)
+
+        mask = load_mask(image_path, text)
+        self.pattern = Pattern(mask, size)
+        self.segments = self.pattern.rows(spacing)
         self.seg = 0
         self.state = 'GOTO'
         self.pose = None
@@ -155,48 +159,81 @@ class MotionControl(Node):
             f'{len(self.segments)} rows')
 
     def onPose(self, msg):
-        p, q = msg.pose.pose.position, msg.pose.pose.orientation
-        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
-        sx = float(self.get_parameter('spawn_x').value)
-        sy = float(self.get_parameter('spawn_y').value)
-        syaw = float(self.get_parameter('spawn_yaw').value)
-        c, s = math.cos(syaw), math.sin(syaw)
-        self.pose = (sx + c * p.x - s * p.y, sy + s * p.x + c * p.y, yaw + syaw)
+        position = msg.pose.pose.position
+        q = msg.pose.pose.orientation
+        sin_yaw = 2 * (q.w * q.z + q.x * q.y)
+        cos_yaw = 1 - 2 * (q.y * q.y + q.z * q.z)
+        yaw = math.atan2(sin_yaw, cos_yaw)
+
+        # SLAM starts at the robot's spawn point. The pattern uses lawn coordinates.
+        spawn_x = float(self.get_parameter('spawn_x').value)
+        spawn_y = float(self.get_parameter('spawn_y').value)
+        spawn_yaw = float(self.get_parameter('spawn_yaw').value)
+        cos_spawn = math.cos(spawn_yaw)
+        sin_spawn = math.sin(spawn_yaw)
+        lawn_x = spawn_x + cos_spawn * position.x - sin_spawn * position.y
+        lawn_y = spawn_y + sin_spawn * position.x + cos_spawn * position.y
+        self.pose = (lawn_x, lawn_y, yaw + spawn_yaw)
 
     def patternStep(self):
-        cmd, blade = TwistStamped(), 0
+        cmd = TwistStamped()
         cmd.header.frame_id = 'base_link'
+        blade = 0
+
         if self.pose is None or self.state == 'DONE':
             status = 'waiting for SLAM pose' if self.pose is None else 'DONE'
         else:
             x, y, yaw = self.pose
-            xa, ya, xb, yb = self.segments[self.seg]
+            start_x, start_y, end_x, end_y = self.segments[self.seg]
+            row_dx = end_x - start_x
+            row_dy = end_y - start_y
+
+            # If we arrive already lined up, we can start mowing on this same tick.
             if self.state == 'GOTO':
-                dist = math.hypot(xa - x, ya - y)
-                if dist < ARRIVE:
+                to_start_x = start_x - x
+                to_start_y = start_y - y
+                distance = math.hypot(to_start_x, to_start_y)
+                if distance < ARRIVE:
                     self.state = 'ALIGN'
                 else:
-                    self.steer(cmd, math.atan2(ya - y, xa - x) - yaw, min(PATTERN_SPEED, dist))
+                    heading = math.atan2(to_start_y, to_start_x)
+                    speed = min(PATTERN_SPEED, distance)
+                    self.steer(cmd, heading - yaw, speed)
+
             if self.state == 'ALIGN':
-                err = wrap(math.atan2(yb - ya, xb - xa) - yaw)
-                if abs(err) < 0.08:
+                row_heading = math.atan2(row_dy, row_dx)
+                turn_needed = wrap(row_heading - yaw)
+                if abs(turn_needed) < 0.08:
                     self.state = 'ROW'
                 else:
-                    cmd.twist.angular.z = clamp(2.0 * err, 1.2)
+                    cmd.twist.angular.z = clamp(2.0 * turn_needed, 1.2)
+
             if self.state == 'ROW':
-                length = math.hypot(xb - xa, yb - ya)
-                ux, uy = (xb - xa) / length, (yb - ya) / length
-                along = (x - xa) * ux + (y - ya) * uy
-                if along >= length - 0.05:
+                row_length = math.hypot(row_dx, row_dy)
+                direction_x = row_dx / row_length
+                direction_y = row_dy / row_length
+
+                # Count progress along the row, ignoring any sideways drift.
+                progress_x = (x - start_x) * direction_x
+                progress_y = (y - start_y) * direction_y
+                progress = progress_x + progress_y
+                if progress >= row_length - 0.05:
                     self.seg += 1
                     self.state = 'GOTO' if self.seg < len(self.segments) else 'DONE'
                     if self.state == 'DONE':
                         self.get_logger().info('Pattern finished')
                 else:
-                    t = min(along + LOOKAHEAD, length)
-                    self.steer(cmd, math.atan2(ya + uy * t - y, xa + ux * t - x) - yaw,
-                               PATTERN_SPEED)
-                    blade = BLADE_ON if self.pattern.is_black(x, y) else 0
+                    # The carrot is the point we chase, at most LOOKAHEAD metres ahead.
+                    carrot_distance = min(progress + LOOKAHEAD, row_length)
+                    carrot_x = start_x + direction_x * carrot_distance
+                    carrot_y = start_y + direction_y * carrot_distance
+                    heading = math.atan2(carrot_y - y, carrot_x - x)
+                    self.steer(cmd, heading - yaw, PATTERN_SPEED)
+
+                    # Cut at the robot's position, not at the carrot.
+                    if self.pattern.is_black(x, y):
+                        blade = BLADE_ON
+
             status = f'{self.state} row {self.seg + 1}/{len(self.segments)}'
             blocked = min(self.front_obstacle_distance, self.low_obstacle) < PATTERN_STOP
             if blocked and cmd.twist.linear.x > 0:
