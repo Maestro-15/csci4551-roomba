@@ -1,83 +1,93 @@
+# turn a pic or some text into rows we can mow
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+
+def draw_word(text):
+    font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 200)
+    # some letters stick out a bit so measure them first
+    ruler = ImageDraw.Draw(Image.new('L', (1, 1)))
+    left, top, right, bottom = ruler.textbbox((0, 0), text, font=font)
+    wiggle_room = 20
+    width = right - left + 2 * wiggle_room
+    height = bottom - top + 2 * wiggle_room
+    doodle_pad = Image.new('L', (width, height), 'white')
+    pen = ImageDraw.Draw(doodle_pad)
+    origin = (wiggle_room - left, wiggle_room - top)
+    pen.text(origin, text, font=font, fill='black')
+    return doodle_pad
 
 
 def load_mask(image_path='', text=''):
     if image_path:
-        img = Image.open(image_path).convert('L')
+        with Image.open(image_path) as picture:
+            image = picture.convert('L')
     else:
-        font = ImageFont.truetype(FONT, 200)
-        # Measure the letters first so the whole word fits on the canvas.
-        scratch = Image.new('L', (1, 1))
-        left, top, right, bottom = ImageDraw.Draw(scratch).textbbox((0, 0), text, font=font)
-        padding = 20
-        width = right - left + 2 * padding
-        height = bottom - top + 2 * padding
-        img = Image.new('L', (width, height), 255)
-        origin = (padding - left, padding - top)
-        ImageDraw.Draw(img).text(origin, text, font=font, fill=0)
+        image = draw_word(text)
 
-    mask = np.array(img) < 128
-    if not mask.any():
+    # flip the colors so pillow can find the edges of the ink
+    ink = image.point(lambda brightness: 255 if brightness < 128 else 0)
+    box = ink.getbbox()
+    if box is None:
         raise ValueError('The pattern has no black pixels to mow')
-
-    # Trim the white border so only the ink counts toward the pattern size.
-    rows, cols = np.where(mask)
-    top = rows.min()
-    bottom = rows.max() + 1
-    left = cols.min()
-    right = cols.max() + 1
-    return mask[top:bottom, left:right]
+    return np.array(ink.crop(box), dtype=bool)
 
 
 class Pattern:
     def __init__(self, mask, size, cx=0.0, cy=0.0):
         self.mask = mask
-        pixel_height, pixel_width = mask.shape
-        self.m_per_px = size / max(pixel_height, pixel_width)
-        self.width = pixel_width * self.m_per_px
-        self.height = pixel_height * self.m_per_px
+        self.rows_px, self.cols_px = mask.shape
+        # fit the long side and let the other side scale with it
+        self.m_per_px = size / max(self.rows_px, self.cols_px)
+        self.width = self.cols_px * self.m_per_px
+        self.height = self.rows_px * self.m_per_px
         self.left = cx - self.width / 2
         self.top = cy + self.height / 2
 
+    def pixel_row(self, y):
+        # as u go down the pic the row number goes up but y goes down
+        return int((self.top - y) / self.m_per_px)
+
     def is_black(self, x, y):
-        # Image rows count down from the top. Lawn y increases upwards.
-        from_left = x - self.left
-        from_top = self.top - y
-        col = int(from_left / self.m_per_px)
-        row = int(from_top / self.m_per_px)
-        height, width = self.mask.shape
-        if not (0 <= row < height and 0 <= col < width):
+        row = self.pixel_row(y)
+        col = int((x - self.left) / self.m_per_px)
+        if row < 0 or row >= self.rows_px:
+            return False
+        if col < 0 or col >= self.cols_px:
             return False
         return bool(self.mask[row, col])
 
+    def ink_limits(self, y, spacing):
+        # find where the ink starts and ends for this pass
+        middle = self.pixel_row(y)
+        half = spacing / 2 / self.m_per_px
+        first = max(0, int(middle - half))
+        last = min(self.rows_px - 1, int(middle + half))
+        strip = self.mask[first:last + 1]
+
+        # even one black pixel in the strip counts
+        inky_cols = np.flatnonzero(strip.any(axis=0))
+        if len(inky_cols) == 0:
+            return None
+
+        left_edge = self.left + inky_cols[0] * self.m_per_px
+        right_edge = self.left + (inky_cols[-1] + 1) * self.m_per_px
+        return left_edge, right_edge
+
     def rows(self, spacing, run_in=0.3):
-        segments = []
-        going_right = True
+        zigzag_path = []
         y = self.top - spacing / 2
         bottom = self.top - self.height
-
         while y > bottom:
-            # One mower pass covers a strip of pixels on either side of y.
-            row = int((self.top - y) / self.m_per_px)
-            half_strip_pixels = spacing / 2 / self.m_per_px
-            first_row = max(0, int(row - half_strip_pixels))
-            stop_row = min(self.mask.shape[0], int(row + half_strip_pixels) + 1)
-            strip = self.mask[first_row:stop_row]
-            has_ink = strip.any(axis=0)
-            ink_cols = np.where(has_ink)[0]
-
-            if ink_cols.size:
-                # Drive across the whole word. Switch the blade off between letters.
-                left_x = self.left + ink_cols.min() * self.m_per_px - run_in
-                right_x = self.left + (ink_cols.max() + 1) * self.m_per_px + run_in
-                if going_right:
-                    segments.append((left_x, y, right_x, y))
-                else:
-                    segments.append((right_x, y, left_x, y))
-                going_right = not going_right
-
+            limits = self.ink_limits(y, spacing)
+            if limits is not None:
+                left, right = limits
+                start = left - run_in
+                end = right + run_in
+                # go back the other way next time and skip blank rows
+                if len(zigzag_path) % 2 == 1:
+                    start, end = end, start
+                zigzag_path.append((start, y, end, y))
             y -= spacing
-        return segments
+        return zigzag_path
